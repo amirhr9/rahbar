@@ -14,7 +14,7 @@ rows = [{'id': i, 'status': 'ok', 'service': 'worker', 'message': 'Routine reque
 error = {'id': 267, 'status': 'error', 'service': 'worker', 'message': 'FATAL unique incident: database connection refused', 'latency_ms': 9831}
 rows[267] = error
 payload = json.dumps({'results': rows})
-(root / 'fixture.json').write_text(payload)
+(root / 'fixture.json').write_text(payload, encoding='utf-8')
 messages = [
     {'role': 'user', 'content': 'Find the error in the worker results.'},
     {'role': 'assistant', 'content': None, 'tool_calls': [{'id': 'call_test', 'type': 'function', 'function': {'name': 'read_worker_results', 'arguments': '{}'}}]},

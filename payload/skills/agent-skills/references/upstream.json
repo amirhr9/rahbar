@@ -1,14 +1,14 @@
 {
   "name": "agent-skills",
   "repository": "https://github.com/addyosmani/agent-skills",
-  "commit": "1401c8b8030e023baeebb31781a6653fe8e93026",
+  "commit": "57d90c8b288b6d87787e6451f24af6e095ef4488",
   "branch": "main",
-  "source_archive_sha256": "73bfc14933bb18e2492dea9dc9ac8b87e0772e6674a1073de69f962c2347cb66",
-  "source_archive_bytes": 350010,
+  "source_archive_sha256": "2406e43069cf86a9fc450d4d04470e897d504a93ce8717ce64105c98aa032681",
+  "source_archive_bytes": 495484,
   "license": "MIT",
-  "retrieved_utc": "2026-10-08",
+  "retrieved_utc": "2026-12-16",
   "adapter_name": "agent-skills",
   "entry": "README.md",
-  "bundle_sha256": "551ab509b1665a311426ddc23f25e3faa1a81d6989f8b007883112eb6e02b61c",
-  "bundled_files": 209
+  "bundle_sha256": "6ea00012849b28698949536f51cf1be1b763959c21ac56907423f4d13f5698fe",
+  "bundled_files": 289
 }

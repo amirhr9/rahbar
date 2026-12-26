@@ -4,7 +4,7 @@ import argparse, hashlib, json, os, shutil, subprocess, sys, tarfile, tempfile
 from pathlib import Path
 
 SKILL = Path(__file__).resolve().parents[1]
-LOCK = json.loads((SKILL / 'references/upstream.json').read_text())
+LOCK = json.loads((SKILL / 'references/upstream.json').read_text(encoding='utf-8'))
 VERSION = LOCK['version']
 CACHE = Path(os.environ.get('XDG_CACHE_HOME', str(Path.home() / '.cache'))) / 'gsd-work' / VERSION
 PACKAGE = CACHE / 'package'
@@ -23,7 +23,7 @@ def prepare():
     CACHE.mkdir(parents=True, exist_ok=True)
     marker = CACHE / 'work-install.json'
     if marker.exists():
-        data = json.loads(marker.read_text())
+        data = json.loads(marker.read_text(encoding='utf-8'))
         if data.get('sha256') == LOCK['sha256'] and (PACKAGE / 'gsd-core/bin/gsd-tools.cjs').is_file() and list(HOST.rglob('gsd-quick/SKILL.md')):
             return node
     if not PACKAGE.exists():
@@ -34,11 +34,11 @@ def prepare():
                     if path.is_absolute() or '..' in path.parts or not path.parts or path.parts[0] != 'package' or member.issym() or member.islnk():
                         raise RuntimeError('Unexpected archive member: ' + member.name)
                 tar.extractall(td, filter='data')
-            Path(td, 'package').rename(PACKAGE)
+            shutil.move(str(Path(td, 'package')), str(PACKAGE))
     HOST.mkdir(exist_ok=True)
     command = [node, str(PACKAGE / 'bin/install.js'), '--codex', '--local', '--no-legacy-cleanup']
     result = subprocess.run(command, cwd=HOST, text=True, capture_output=True)
-    (CACHE / 'installer.log').write_text(result.stdout + result.stderr)
+    (CACHE / 'installer.log').write_text(result.stdout + result.stderr, encoding='utf-8')
     if result.returncode:
         raise RuntimeError('Official installer failed. See ' + str(CACHE / 'installer.log'))
     if not list(HOST.rglob('gsd-quick/SKILL.md')):
@@ -71,12 +71,12 @@ def main():
         name = args.name if args.name.startswith('gsd-') else 'gsd-' + args.name
         path = inventory().get(name)
         if not path: raise RuntimeError('Unknown workflow; run doctor for the installed list.')
-        print('Source file: '+path+'\n\n'+Path(path).read_text())
+        print('Source file: '+path+'\n\n'+Path(path).read_text(encoding='utf-8'))
     elif args.command == 'agent':
         name = args.name if args.name.startswith('gsd-') else 'gsd-' + args.name
         paths = list(HOST.rglob(name+'.toml'))
         if len(paths)!=1: raise RuntimeError('Unknown or ambiguous role: '+name)
-        print('Source file: '+str(paths[0])+'\n\n'+paths[0].read_text())
+        print('Source file: '+str(paths[0])+'\n\n'+paths[0].read_text(encoding='utf-8'))
     else:
         cwd = args.cwd.expanduser().resolve()
         if not cwd.is_dir(): raise RuntimeError('Project directory does not exist.')

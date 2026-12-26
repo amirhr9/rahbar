@@ -12,7 +12,7 @@ cache=ns['CACHE'];env=ns['environment']();cli=ns['prepare']()
 sock=socket.socket();sock.bind(('127.0.0.1',0));port=sock.getsockname()[1];sock.close();base=f'http://127.0.0.1:{port}'
 report={'provider_credentials_supplied':False,'model_inference_performed':False}
 log=tempfile.TemporaryFile(mode='w+')
-p=subprocess.Popen(['node',str(cli),'serve','--port',str(port),'--no-open','--no-tray','--no-recovery'],env=env,stdout=log,stderr=log,start_new_session=True)
+p=subprocess.Popen([shutil.which('node') or 'node',str(cli),'serve','--port',str(port),'--no-open','--no-tray','--no-recovery'],env=env,stdout=log,stderr=log,start_new_session=(os.name=='posix'))
 def req(path,data=None,headers=None):
  r=urllib.request.Request(base+path,data=json.dumps(data).encode() if data is not None else None,headers={'Content-Type':'application/json',**(headers or {})})
  try:
@@ -42,7 +42,7 @@ try:
  else:report['existing_key_reused']=True
  report['global_catalog_requested']=False
  if args.test_free_model:
-  status,body,_=req('/v1/chat/completions',{'model':'oc/big-pickle','messages':[{'role':'user','content':'Reply with exactly: OK'}],'max_tokens':16,'stream':False},headers={'Authorization':'Bearer '+keypath.read_text(),'X-OmniRoute-No-Cache':'true','x-omniroute-no-memory':'true'})
+  status,body,_=req('/v1/chat/completions',{'model':'oc/big-pickle','messages':[{'role':'user','content':'Reply with exactly: OK'}],'max_tokens':16,'stream':False},headers={'Authorization':'Bearer '+keypath.read_text(encoding='utf-8'),'X-OmniRoute-No-Cache':'true','x-omniroute-no-memory':'true'})
   report['inference_status']=status;report['inference_attempted']=True;report['model_inference_performed']=(status==200)
   if status==200:
    report['response_model']=body.get('model');report['response_text']=body.get('choices',[{}])[0].get('message',{}).get('content');report['usage']=body.get('usage')

@@ -22,9 +22,9 @@ def text(path):
     raise ValueError('Supported: txt, md, rst, text-based pdf, docx, xlsx')
 
 def import_semantics(payload_path,graph_path):
-    payload=json.loads(pathlib.Path(payload_path).read_text()); document=pathlib.Path(payload['document']).resolve(); content=text(document)
+    payload=json.loads(pathlib.Path(payload_path).read_text(encoding='utf-8')); document=pathlib.Path(payload['document']).resolve(); content=text(document)
     target=pathlib.Path(graph_path).resolve()
-    graph=json.loads(target.read_text()) if target.is_file() else {'nodes':[],'edges':[],'directed':True}
+    graph=json.loads(target.read_text(encoding='utf-8')) if target.is_file() else {'nodes':[],'edges':[],'directed':True}
     nodes=payload.get('nodes',[]); edges=payload.get('edges',[])
     if not isinstance(nodes,list) or not isinstance(edges,list):raise ValueError('nodes and edges must be lists')
     known={n['id'] for n in graph['nodes']}; imported=[]
@@ -50,14 +50,14 @@ def import_semantics(payload_path,graph_path):
     return {'graph':str(target),'document':str(document),'nodes_added':len(imported),'edges_added':len(checked),'document_sha256':hashlib.sha256(document.read_bytes()).hexdigest()}
 
 def offline_html(path):
-    p=pathlib.Path(path).resolve();html=p.read_text();asset=ROOT/'assets/vis-network-9.1.6.min.js'
-    manifest=json.loads((ROOT/'references/visual-runtime.json').read_text())
+    p=pathlib.Path(path).resolve();html=p.read_text(encoding='utf-8');asset=ROOT/'assets/vis-network-9.1.6.min.js'
+    manifest=json.loads((ROOT/'references/visual-runtime.json').read_text(encoding='utf-8'))
     data=asset.read_bytes()
     if hashlib.sha256(data).hexdigest()!=manifest['sha256']:raise ValueError('Visual dependency integrity failure')
     pattern=r'<script\s+src="https://unpkg.com/vis-network@9\.1\.6/standalone/umd/vis-network\.min\.js"[^>]*></script>'
     html,count=re.subn(pattern,lambda _: '<script>'+data.decode().replace('</script','<\\/script')+'</script>',html,count=1,flags=re.S)
     if count!=1:raise ValueError('Expected pinned visualization dependency not found')
-    p.write_text(html);return {'html':str(p),'self_contained_visual_runtime':True}
+    p.write_text(html, encoding='utf-8');return {'html':str(p),'self_contained_visual_runtime':True}
 
 async def mcp_call(graph,tool,arguments):
     from mcp import ClientSession,StdioServerParameters

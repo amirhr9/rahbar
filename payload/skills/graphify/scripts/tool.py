@@ -2,7 +2,7 @@
 """Independent pinned upstream resource and runtime launcher."""
 import argparse,hashlib,json,os,pathlib,shutil,subprocess,tarfile
 ROOT=pathlib.Path(__file__).resolve().parents[1]
-META=json.loads((ROOT/'references/upstream.json').read_text())
+META=json.loads((ROOT/'references/upstream.json').read_text(encoding='utf-8'))
 NAME=META['adapter_name']; CACHE=pathlib.Path.home()/'.cache/independent-skills'/NAME
 
 def source():
@@ -12,28 +12,32 @@ def source():
     if not (dest/'.restored').exists():
         dest.mkdir(parents=True,exist_ok=True)
         with tarfile.open(archive) as tf: tf.extractall(dest,filter='data')
-        (dest/'.restored').write_text(META['bundle_sha256'])
+        (dest/'.restored').write_text(META['bundle_sha256'], encoding='utf-8')
     return dest
 
 def runtime():
     if NAME in ('headroom','graphify'):
-        env=CACHE/'venv'; py=env/'bin/python'; executable=env/'bin'/NAME
+        env=CACHE/'venv'
+        py=env/('Scripts/python.exe' if os.name=='nt' else 'bin/python')
+        executable=env/('Scripts' if os.name=='nt' else 'bin')/(NAME+('.exe' if os.name=='nt' else ''))
         if not executable.exists():
             uv=shutil.which('uv')
-            if not uv: raise SystemExit('uv is required to restore the isolated runtime')
-            subprocess.run([uv,'venv',str(env)],check=True)
             lock=ROOT/'references/runtime-requirements.txt'
-            args=[uv,'pip','install','--python',str(py)]
-            args+=['-r',str(lock)] if lock.exists() else [META['python_requirement'],*META.get('additional_python_requirements',[])]
-            subprocess.run(args,check=True)
+            reqs=['-r',str(lock)] if lock.exists() else [META['python_requirement'],*META.get('additional_python_requirements',[])]
+            if uv:
+                subprocess.run([uv,'venv',str(env)],check=True)
+                subprocess.run([uv,'pip','install','--python',str(py),*reqs],check=True)
+            else:
+                subprocess.run([sys.executable,'-m','venv',str(env)],check=True)
+                subprocess.run([str(py),'-m','pip','install',*reqs],check=True)
         return executable
     if NAME=='claude-mem':
-        dest=CACHE/'npm'; exe=dest/'node_modules/.bin/claude-mem'
+        dest=CACHE/'npm'; exe=dest/('node_modules/.bin/claude-mem.cmd' if os.name=='nt' else 'node_modules/.bin/claude-mem')
         if not exe.exists():
             dest.mkdir(parents=True,exist_ok=True)
             for f in ('package.json','package-lock.json'):
                 shutil.copyfile(ROOT/'references'/f,dest/f)
-            subprocess.run(['npm','ci','--prefix',str(dest),'--ignore-scripts','--no-audit','--no-fund'],check=True)
+            npm_exe=shutil.which('npm') or 'npm'; subprocess.run([npm_exe,'ci','--prefix',str(dest),'--ignore-scripts','--no-audit','--no-fund'],check=True)
         return exe
     raise SystemExit('This is an instruction/script collection, not a standalone daemon')
 
@@ -45,15 +49,15 @@ elif a.action=='read':
     if len(a.args)!=1: p.error('read requires one relative source path')
     target=(src/a.args[0]).resolve()
     if not target.is_relative_to(src.resolve()) or not target.is_file(): raise SystemExit('Invalid source path')
-    print(target.read_text())
+    print(target.read_text(encoding='utf-8'))
 elif a.action=='doctor':
     result={'name':NAME,'commit':META['commit'],'source_ready':(src/META['entry']).is_file(),'automatic_activation':False}
     if NAME in ('headroom','graphify','claude-mem'): result['executable']=str(runtime()); result['executable_ready']=runtime().exists()
     print(json.dumps(result,indent=2)); raise SystemExit(0 if result['source_ready'] else 1)
 elif a.action in {'document-text','import-semantics','offline-html','mcp-call'}:
     runtime()
-    py=CACHE/'venv/bin/python'
-    os.execv(str(py),[str(py),str(ROOT/'scripts/graph_operations.py'),a.action,*a.args])
+    py=CACHE/('venv/Scripts/python.exe' if os.name=='nt' else 'venv/bin/python')
+    raise SystemExit(subprocess.call([str(py),str(ROOT/'scripts/graph_operations.py'),a.action,*a.args])) if os.name=='nt' else os.execv(str(py),[str(py),str(ROOT/'scripts/graph_operations.py'),a.action,*a.args])
 elif a.action=='run':
     args=a.args[1:] if a.args[:1]==['--'] else a.args
     if NAME=='graphify':
@@ -66,4 +70,4 @@ elif a.action=='run':
         if '--push' in args: raise SystemExit('Remote database pushes are outside this adapter')
     os.environ.setdefault('GRAPHIFY_QUERY_LOG_DISABLE','1')
     os.environ.setdefault('GRAPHIFY_NO_AUTO_REFRESH','1')
-    os.execv(str(runtime()),[str(runtime()),*args])
+    raise SystemExit(subprocess.call([str(runtime()),*args])) if os.name=='nt' else os.execv(str(runtime()),[str(runtime()),*args])

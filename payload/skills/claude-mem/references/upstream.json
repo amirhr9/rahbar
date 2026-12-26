@@ -1,16 +1,15 @@
 {
   "name": "claude-mem",
   "repository": "https://github.com/thedotmack/claude-mem",
-  "commit": "71ddd11735d6dc38a6356fe376921fc216f2aa38",
+  "commit": "e3c035f90609edf2ba1cd67b479cd9e878e3f731",
   "branch": "main",
-  "source_archive_sha256": "fe3b4a0770f264bbf788eb1022f3094d31ea16bdc930e0c6db304538667b8a34",
-  "source_archive_bytes": 140036703,
+  "source_archive_sha256": "b54a8010a9abc5589bfc6954b9c176b33e06eb002bf66eb3279a60eda03497ea",
+  "source_archive_bytes": 35036345,
   "license": "Apache-2.0",
-  "retrieved_utc": "2026-10-08",
+  "retrieved_utc": "2026-12-16",
   "adapter_name": "claude-mem",
   "entry": "README.md",
-  "bundle_sha256": "b3975899da0d0299b60f32dc050af18d0ac7d79259ee4f8d52ee2bd28b58541e",
-  "bundled_files": 1191,
-  "npm_runtime": "claude-mem@13.34.2",
-  "bun_runtime": "@oven/bun-linux-x64@1.4.2"
+  "bundle_sha256": "c866de71466ef5933441984f11eaaf261d15b1eec738c549a3c8e2773c98f395",
+  "bundled_files": 4780,
+  "npm_runtime": "claude-mem@17.11.0"
 }

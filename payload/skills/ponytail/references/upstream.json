@@ -1,14 +1,14 @@
 {
   "name": "ponytail",
   "repository": "https://github.com/DietrichGebert/ponytail",
-  "commit": "b088b2df6e08d4306c6a3c3d575fe38c2d2d2989",
+  "commit": "c01848810e995f356b91dfcf5d1d24fa8c5dda67",
   "branch": "main",
-  "source_archive_sha256": "872e626d15a42a76ebc70f4718190cee1788d37a875de37668e0ab51ccf77344",
-  "source_archive_bytes": 9380599,
+  "source_archive_sha256": "473cab395a62bad961364c2d63bba2c4a20f3299da8bb59bbf9968822e2f2608",
+  "source_archive_bytes": 11243637,
   "license": "MIT",
-  "retrieved_utc": "2026-10-08",
+  "retrieved_utc": "2026-12-16",
   "adapter_name": "ponytail",
   "entry": "skills/ponytail/SKILL.md",
-  "bundle_sha256": "d77865973b8c1ce2fab7b8b8497d08b2eeeb63426e6a72524b57894e0f383dc1",
-  "bundled_files": 127
+  "bundle_sha256": "b740644f566779040a42bc59750be5a3c83470c99010c73589afb2a42483a2b4",
+  "bundled_files": 234
 }

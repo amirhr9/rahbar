@@ -2,10 +2,10 @@ import sys,json,pathlib,tempfile,socket,subprocess,urllib.request,urllib.error,t
 sys.dont_write_bytecode=True
 sys.path.insert(0,str(pathlib.Path(__file__).resolve().parent))
 import gateway
-cache=gateway.CACHE;env=gateway.environment();cli=gateway.prepare();provider_key=(cache/'openrouter-key').read_text().strip();local_key=(cache/'api-key').read_text().strip()
+cache=gateway.CACHE;env=gateway.environment();cli=gateway.prepare();provider_key=(cache/'openrouter-key').read_text(encoding='utf-8').strip();local_key=(cache/'api-key').read_text(encoding='utf-8').strip()
 s=socket.socket();s.bind(('127.0.0.1',0));port=s.getsockname()[1];s.close();base=f'http://127.0.0.1:{port}'
 log=tempfile.TemporaryFile(mode='w+')
-p=subprocess.Popen(['node',str(cli),'serve','--port',str(port),'--no-open','--no-tray','--no-recovery'],env=env,stdout=log,stderr=log,start_new_session=True)
+p=subprocess.Popen([shutil.which('node') or 'node',str(cli),'serve','--port',str(port),'--no-open','--no-tray','--no-recovery'],env=env,stdout=log,stderr=log,start_new_session=(os.name=='posix'))
 report={'provider':'openrouter','requested_model':'openrouter/openrouter/free','paid_fallback':False,'global_catalog_requested':False,'provider_credential_printed':False}
 def req(path,data=None,headers=None,method=None):
  q=urllib.request.Request(base+path,data=json.dumps(data).encode() if data is not None else None,headers={'Content-Type':'application/json',**(headers or {})},method=method)

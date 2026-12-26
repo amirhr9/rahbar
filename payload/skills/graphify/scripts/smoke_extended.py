@@ -8,18 +8,18 @@ def call(*args):
     return result.stdout
 with tempfile.TemporaryDirectory(prefix='graphify-extended-') as tmp:
     root=pathlib.Path(tmp);(root/'app.py').write_text('def double(value):\n    return value * 2\n\ndef run():\n    return double(3)\n')
-    doc=root/'contract.md';doc.write_text('Processing contract: run invokes double.\nسیاست پردازش مستند است.\n')
+    doc=root/'contract.md';doc.write_text('Processing contract: run invokes double.\nسیاست پردازش مستند است.\n', encoding='utf-8')
     call('run','--','extract',str(root),'--code-only','--no-cluster','--max-workers','1')
     graph=root/'graphify-out/graph.json'
     payload={'document':str(doc),'nodes':[{'id':'doc:contract','label':'Processing contract','evidence':'Processing contract: run invokes double.'}],'edges':[{'source':'doc:contract','target':'app_run','relation':'documents','evidence':'Processing contract: run invokes double.'}]}
     p=root/'semantic.json';p.write_text(json.dumps(payload));call('import-semantics',str(p),'--graph',str(graph))
-    state=json.loads(graph.read_text());assert len(state['nodes'])==4 and len(state['edges'])==4
+    state=json.loads(graph.read_text(encoding='utf-8'));assert len(state['nodes'])==4 and len(state['edges'])==4
     assert state['nodes'][-1]['confidence']=='INFERRED' and state['nodes'][-1]['source_file']==str(doc)
     before=graph.read_bytes();payload['nodes'][0]['id']='doc:bad';payload['nodes'][0]['evidence']='ABSENT CLAIM';p.write_text(json.dumps(payload))
     negative=subprocess.run(['python3',str(LAUNCH),'import-semantics',str(p),'--graph',str(graph)],capture_output=True)
     assert negative.returncode and graph.read_bytes()==before
     call('run','--','cluster-only',str(root),'--no-label');html=graph.parent/'graph.html';assert html.exists() and (graph.parent/'GRAPH_REPORT.md').exists()
-    call('offline-html',str(html));assert '<script src="https://unpkg.com/vis-network' not in html.read_text() and 'vis-network' in html.read_text()
+    call('offline-html',str(html));assert '<script src="https://unpkg.com/vis-network' not in html.read_text(encoding='utf-8') and 'vis-network' in html.read_text(encoding='utf-8')
     listed=json.loads(call('mcp-call','--graph',str(graph),'--tool','list'));assert len(listed['tools'])==7
     retrieved=json.loads(call('mcp-call','--graph',str(graph),'--tool','get_node','--arguments','{"label":"Processing contract"}'))
     assert any('Processing contract' in c.get('text','') for c in retrieved['content'])
