@@ -1,0 +1,14 @@
+{
+  "name": "task-observer",
+  "repository": "https://github.com/rebelytics/one-skill-to-rule-them-all",
+  "commit": "da860265ae968bdc6bb13b96c2c75fcb61176b72",
+  "branch": "main",
+  "source_archive_sha256": "24e9608edda17d39841527a49a16f7a6b6b7226e70006e8809d6199444a66afa",
+  "source_archive_bytes": 3356368,
+  "license": "CC-BY-4.0",
+  "retrieved_utc": "2026-10-08",
+  "adapter_name": "task-observer",
+  "entry": "SKILL.md",
+  "bundle_sha256": "745fee6be80ff645e41227679209626346f93df0c912ea6fb23fca9f87064712",
+  "bundled_files": 27
+}

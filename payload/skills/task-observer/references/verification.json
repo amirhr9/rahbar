@@ -1,0 +1,13 @@
+{
+  "checked_at": "2026-10-08",
+  "checks": {
+    "adapter_validation": "passed",
+    "source_integrity": "passed",
+    "source_restoration": "passed",
+    "observation_creation": "passed; new ID 0001; scratch fixture only"
+  },
+  "automatic_activation": false,
+  "not_tested": [
+    "Automatic session observation is disabled"
+  ]
+}

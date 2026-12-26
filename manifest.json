@@ -1,0 +1,1182 @@
+{
+  "schema": 1,
+  "bundle_id": "rahbar-2026-10-20-v1",
+  "profile": "rahbar",
+  "snapshot_date": "2026-10-20",
+  "languages": [
+    "fa",
+    "en"
+  ],
+  "minimum_bootstrap_python": "3.12",
+  "core_host": "POSIX; Linux recommended, Windows through a compatible Linux/WSL environment",
+  "source_git_head": "20be40f5d2feb1622796b138022f8e0756ff5065",
+  "source_snapshot_note": "Current files, including locally materialized/untracked Reverse Skill and the user icon; git history alone is not treated as the full snapshot",
+  "skills": [
+    {
+      "name": "rahbar",
+      "title_fa": "رهبر",
+      "role_fa": "هماهنگ‌کنندهٔ اصلی پروژه و انتخاب متخصص مناسب",
+      "capabilities_fa": [
+        "تبدیل خواسته به هدف، محدودیت و معیار پذیرش قابل‌آزمایش",
+        "انتخاب وابستگی‌ها بر اساس نوع کار؛ حفظ جزئیات در واگذاری",
+        "ثبت تلاش، شواهد، وابستگی و ادامهٔ کار از checkpoint",
+        "پذیرش نتیجه فقط با شواهد مربوط به نسخهٔ نهایی"
+      ],
+      "limits_fa": [
+        "دائماً در پس‌زمینه کار نمی‌کند؛ پایان نوبت به معنی ادامهٔ خودکار نیست",
+        "سلامت یک ابزار را با درست‌بودن محصول یکی نمی‌گیرد",
+        "بدون دسترسی واقعی به ابزار یا حساب، نتیجهٔ اجرا نمی‌سازد"
+      ],
+      "original_installed_path": "/root/.codex/skills/remote-skills/skill-6ac86cc391148191939201d5aa2745b7",
+      "payload": "payload/skills/rahbar",
+      "source": {
+        "origin": "authored-local",
+        "repository": null,
+        "public_identical_adapter_url": null,
+        "recovery": "Included exact payload; no public download URL is claimed"
+      },
+      "entrypoints": [
+        "references/capabilities.json",
+        "scripts/leader.py",
+        "scripts/self_check.py"
+      ],
+      "files": {
+        ".gitignore": "862263fa1f46c20f0d1e4dac5ffcc75abd55c08211b2c3864c5f8764b9d87793",
+        "SKILL.md": "7097ebd54320672e88f7fd071da9f6bee74ac04ec0185e930a5e7ce8052bee8d",
+        "agents/openai.yaml": "4c48f8a54ee3a4d0971c5ca72bf91465d10ea969234e5707545ea72d0d6d7cc7",
+        "assets/icon.svg": "e9301497fa98ef56aaca7ede0857b9a18dc06c34040f0679c609a6bf49b1d38b",
+        "references/adapters.md": "cba55fcadfdcd5d9c601faf27b206123ecb3ee8158a7ad9d690d905504fe6506",
+        "references/capabilities.json": "ee81dab06cd1f3d9bc2130474159b3bdce027e4b389e2a0f0b558678c48896bf",
+        "references/commands.md": "2e09788b67129450fddddd042ecc43c34773bea41a265b07b421760ee8c61c02",
+        "references/contracts.md": "c4ebccad65f3dbaace8b3cede7d0def063e864529325407faa1189a3c615832b",
+        "references/verification.json": "57c657682bff8a2e34c2b39ad1d4b12a45be033dfe5f98ce01326a96fe41a46c",
+        "references/workflow.md": "07edc7fc20f387a0306e372172f2a0f3963b329fef4c7d879f584245377e4185",
+        "scripts/leader.py": "ce88838a09e1b66df13add722ffa41da62f398a5871bd03672cfa8ad71a5f53c",
+        "scripts/self_check.py": "836eae4632fa64b783b17bedb3e327b65662c72e0dcc9cc6a6da02e138f450a8"
+      },
+      "modes": {
+        "SKILL.md": 420,
+        ".gitignore": 420,
+        "assets/icon.svg": 420,
+        "agents/openai.yaml": 420,
+        "scripts/leader.py": 420,
+        "scripts/self_check.py": 420,
+        "references/commands.md": 420,
+        "references/adapters.md": 420,
+        "references/verification.json": 420,
+        "references/workflow.md": 420,
+        "references/capabilities.json": 420,
+        "references/contracts.md": 420
+      }
+    },
+    {
+      "name": "gsd-core",
+      "title_fa": "GSD Core",
+      "role_fa": "برنامه‌ریزی و تحویل مرحله‌ای پروژه",
+      "capabilities_fa": [
+        "workflowهای رسمی onboarding، برنامه‌ریزی، اجرا، quick و verify",
+        "نگهداری نیازمندی، roadmap، state و طرح مراحل در .planning",
+        "خواندن نقش‌های رسمی و اجرای ابزارهای واقعی GSD",
+        "ادامهٔ پروژه و کنترل ساختار plan و evidence"
+      ],
+      "limits_fa": [
+        "اجرای init فقط آماده‌سازی context است، نه اتمام برنامه‌ریزی",
+        "هوک‌ها و dispatch نقش‌های میزبان خودکار فعال نمی‌شوند",
+        "Node مناسب لازم است؛ یک فایل راهنما runtime ایجاد نمی‌کند"
+      ],
+      "original_installed_path": "/root/.codex/skills/remote-skills/skill-6ac712309d448191a33da23e671b89d8",
+      "payload": "payload/skills/gsd-core",
+      "source": {
+        "name": "@opengsd/gsd-core",
+        "version": "1.16.0",
+        "repository": "https://github.com/open-gsd/gsd-core",
+        "tarball": "https://registry.npmjs.org/@opengsd/gsd-core/-/gsd-core-1.16.0.tgz",
+        "integrity": "sha512-A3OgmNH8/M0eALNpKZp0bjP0L5puu6rne1keqdFaM+NvqybuYZ2kJOcUH+fCKu6FQBGV0fAUEUE1bs6xqRfF7Q==",
+        "sha256": "ab6a1c616d777689c8145f8c5559518644b1300bf706aa7aabde205b8cbd1a69",
+        "archive": "gsd-core-1.16.0.tgz",
+        "engines": {
+          "npm": ">=10.0.0",
+          "node": ">=24.0.0"
+        },
+        "license": "MIT",
+        "retrieved_utc": "2026-10-08"
+      },
+      "entrypoints": [
+        "assets/gsd-core-1.16.0.tgz",
+        "references/upstream.json",
+        "scripts/gsd.py"
+      ],
+      "files": {
+        "SKILL.md": "16193712901993e726d3f6806c55e7322d46221a46646e4561d09b91f8f7d7ec",
+        "agents/openai.yaml": "2f1e30f2b569e1e2b6633d82c235e6faeae036ea4c2a06465b542509a1051605",
+        "assets/UPSTREAM_LICENSE": "3a160aec61eeb28e75e8017346ee190db07986a09c4bd72555cc706f1d99e27e",
+        "assets/gsd-core-1.16.0.tgz": "ab6a1c616d777689c8145f8c5559518644b1300bf706aa7aabde205b8cbd1a69",
+        "assets/icon.svg": "72343cc4b66256ae7de8474c7cad14e711ad84a94c473732a44f96a56124c42d",
+        "references/upstream.json": "f6b6f43cf172cf9d4cd038fc04a5a9b36d953d0cdb864e797a552798afa8ba71",
+        "references/verification.json": "72ed22d968adceac4b235e61b2030e23e7907e6e9bfbe4281046ce5eccc9447a",
+        "references/work-adapter.md": "1493ff4401fad5b45f9b5f6afddf34a93e7ccafcf65395509f6b470afa4cfc91",
+        "references/workflows.md": "75d973e171bef9a7ae96ea2c44eb7fb07ea4f78386ff94afedb145ad014991e1",
+        "scripts/gsd.py": "37c0d108f3913d81a72e03f97595786f3c14e2f128bf13d342523bf245eac6ea"
+      },
+      "modes": {
+        "SKILL.md": 420,
+        "assets/icon.svg": 420,
+        "assets/gsd-core-1.16.0.tgz": 420,
+        "assets/UPSTREAM_LICENSE": 420,
+        "agents/openai.yaml": 420,
+        "scripts/gsd.py": 420,
+        "references/verification.json": 420,
+        "references/workflows.md": 420,
+        "references/work-adapter.md": 420,
+        "references/upstream.json": 420
+      }
+    },
+    {
+      "name": "agent-skills",
+      "title_fa": "Agent Skills",
+      "role_fa": "مجموعهٔ روش‌های مهندسی نرم‌افزار Addy Osmani",
+      "capabilities_fa": [
+        "۲۵ اسکیل بالادستی در snapshot ثبت‌شده؛ انتخاب مورد لازم",
+        "روش‌های برنامه‌ریزی، debugging، پیاده‌سازی و review",
+        "بارگذاری تدریجی اسکیل و منابع مرتبط",
+        "قابل‌استفادهٔ مستقل یا انتخاب‌شده توسط رهبر"
+      ],
+      "limits_fa": [
+        "خودش کامپایلر یا daemon عمومی نیست",
+        "همهٔ ۲۵ مورد را برای هر کار فعال نکن",
+        "هوک و تنظیمات سراسری و ترکیب دائمی با GSD ایجاد نکن"
+      ],
+      "original_installed_path": "/root/.codex/skills/remote-skills/skill-6ac71cf79fbc81919ffbfc5f3adef2cf",
+      "payload": "payload/skills/agent-skills",
+      "source": {
+        "name": "agent-skills",
+        "repository": "https://github.com/addyosmani/agent-skills",
+        "commit": "1401c8b8030e023baeebb31781a6653fe8e93026",
+        "branch": "main",
+        "source_archive_sha256": "73bfc14933bb18e2492dea9dc9ac8b87e0772e6674a1073de69f962c2347cb66",
+        "source_archive_bytes": 350010,
+        "license": "MIT",
+        "retrieved_utc": "2026-10-08",
+        "adapter_name": "agent-skills",
+        "entry": "README.md",
+        "bundle_sha256": "551ab509b1665a311426ddc23f25e3faa1a81d6989f8b007883112eb6e02b61c",
+        "bundled_files": 209
+      },
+      "entrypoints": [
+        "assets/upstream.tgz",
+        "references/upstream.json",
+        "scripts/tool.py"
+      ],
+      "files": {
+        "SKILL.md": "00d6c5927864e3b16080ca55d5a23facbdf324428a551b526c6ffcd29400b08b",
+        "agents/openai.yaml": "283f4941df3951680ab5babe70858d9a5bbce3474437df7997d0b2fe22d8eacd",
+        "assets/icon.svg": "8936b24f674a1250d999e2c2b5901374fb4240426f32bd1ae340c352a90d617d",
+        "assets/upstream.tgz": "551ab509b1665a311426ddc23f25e3faa1a81d6989f8b007883112eb6e02b61c",
+        "references/bundle-files.txt": "113eade3641dfe85e64270c250bafe46d5560e59f1128184d44d924b3a6ba034",
+        "references/upstream.json": "9ec60fc60211b8426581ce2354d9d6e61154ec449baaef9704bdf66255293142",
+        "references/verification.json": "9496832e17ceebecc247a5d7f4a78fcf7aa15ba62359b0e9fd09d115b0517ce5",
+        "references/work-adapter.md": "d4e167317cb3380541eacc8bf65b76f84fc7ca3a6cbca9dc10b6e972e7bbcae3",
+        "scripts/tool.py": "6397b3d30dbd43d9cd8fe00ac3567983c779474ee67861c37d6ab51a3d29f48e"
+      },
+      "modes": {
+        "SKILL.md": 420,
+        "assets/icon.svg": 420,
+        "assets/upstream.tgz": 420,
+        "agents/openai.yaml": 420,
+        "scripts/tool.py": 420,
+        "references/bundle-files.txt": 420,
+        "references/verification.json": 420,
+        "references/work-adapter.md": 420,
+        "references/upstream.json": 420
+      }
+    },
+    {
+      "name": "graphify",
+      "title_fa": "Graphify",
+      "role_fa": "نقشهٔ ارتباط کد و سند و بررسی اثر تغییر",
+      "capabilities_fa": [
+        "استخراج AST، خوشه‌بندی، مسیرها و تحلیل وابستگی",
+        "خروجی HTML آفلاین، SVG، GraphML و query محلی",
+        "استخراج متن PDF متنی، DOCX و XLSX و واردکردن روابط با نقل‌قول دقیق",
+        "پل واقعی MCP خواندنی برای گراف با پایان‌دادن سرور پس از هر فراخوانی"
+      ],
+      "limits_fa": [
+        "یال استنباطی با نقل‌قول، اثبات معنایی مستقل نیست",
+        "PDF اسکن‌شده OCR جدا می‌خواهد",
+        "DEX و smali را به‌عنوان AST پشتیبانی‌شده معرفی نکن"
+      ],
+      "original_installed_path": "/root/.codex/skills/remote-skills/skill-6ac71e47839081919a1ccc593f35be49",
+      "payload": "payload/skills/graphify",
+      "source": {
+        "name": "graphify",
+        "repository": "https://github.com/Graphify-Labs/graphify",
+        "commit": "6478eb71237c86ee5fb6a35c702835e987ca445d",
+        "branch": "v8",
+        "source_archive_sha256": "c4c3914c98bb55b2cb5be2d54290300bfad26a8cbc3b0d22a6640a02b81e22b5",
+        "source_archive_bytes": 12830027,
+        "license": "Apache-2.0",
+        "retrieved_utc": "2026-10-08",
+        "adapter_name": "graphify",
+        "entry": "README.md",
+        "python_requirement": "graphifyy[mcp,pdf,office]==0.9.80",
+        "bundle_sha256": "39eac3560cd33d8f21ece456a055c89f69dc0103a3ccca6b4b3d9b633a5cd6bc",
+        "bundled_files": 4,
+        "bundle_scope": "Upstream licenses plus authored local code/document/visualization/MCP operator guide",
+        "additional_python_requirements": [
+          "matplotlib==3.11.2"
+        ]
+      },
+      "entrypoints": [
+        "assets/upstream.tgz",
+        "assets/vis-network-9.1.6.min.js",
+        "references/runtime-requirements.txt",
+        "references/upstream.json",
+        "scripts/graph_operations.py",
+        "scripts/smoke_extended.py",
+        "scripts/smoke_test.py",
+        "scripts/tool.py"
+      ],
+      "files": {
+        "SKILL.md": "bcf50f03ee0b45b3f9286206d605117a56325692badf8b905605e8e8fe1eedc0",
+        "agents/openai.yaml": "8d4fdba1bcd504b56deb1fd701562d9d18f2d98fba4b3d5695a6787a7b091c0f",
+        "assets/icon.svg": "e9301497fa98ef56aaca7ede0857b9a18dc06c34040f0679c609a6bf49b1d38b",
+        "assets/upstream.tgz": "39eac3560cd33d8f21ece456a055c89f69dc0103a3ccca6b4b3d9b633a5cd6bc",
+        "assets/vis-network-9.1.6.min.js": "576bb887733eb01bb52ee75b90ef46d818454de5fddb5b616fb8a298d307ca12",
+        "assets/vis-network-LICENSE-MIT.txt": "1f65085e54c036645082257618db2c7b787e68c3b02485e214ecd09e0834ee8f",
+        "references/bundle-files.txt": "98ffcae436b0574c4ad6a726cbbe5e25a91e9294e2de00004a1b2f20848c6674",
+        "references/runtime-requirements.txt": "4f41e4110ebff7d3a593182e15acf61707751abfd107b092470504dd17e776c0",
+        "references/upstream.json": "8388f5c233d6ac01325db047bcb3c163afe8f7d73ee2bb8db03e224786fdc441",
+        "references/verification.json": "9c0137553e9ea5ee976a842a9f39311a4b9ec8e82b56fb1fcd79145d33d2fd1a",
+        "references/visual-runtime.json": "9da32deb00f707cccb4d6c88e389e02a2ed4dcd534971bc042b52004c6bc76f5",
+        "references/work-adapter.md": "5f8dbce00b90350634eba38b65c02e4ad405cab1ab62312b14631cabb64fbaaa",
+        "scripts/graph_operations.py": "9ed628e99805f37c0da4030f039b07107e4ce10eb762e45fbbddb5a07a904e01",
+        "scripts/smoke_extended.py": "24c8ceae21f6173ae0c4ad636938e91a9d45c7ba8c5a7ac45089ac9fc4bbe41b",
+        "scripts/smoke_test.py": "50cca79d214e71a21b3a7284fa9933078f50d32cf1a24cb0a2191299895be47c",
+        "scripts/tool.py": "2d9d1c59f191fbb1aa9661b77d8f267352d75206bd1533176b466faaa36d6a80"
+      },
+      "modes": {
+        "SKILL.md": 420,
+        "assets/vis-network-LICENSE-MIT.txt": 420,
+        "assets/vis-network-9.1.6.min.js": 420,
+        "assets/icon.svg": 420,
+        "assets/upstream.tgz": 420,
+        "agents/openai.yaml": 420,
+        "scripts/graph_operations.py": 420,
+        "scripts/smoke_test.py": 420,
+        "scripts/smoke_extended.py": 420,
+        "scripts/tool.py": 420,
+        "references/bundle-files.txt": 420,
+        "references/visual-runtime.json": 420,
+        "references/verification.json": 420,
+        "references/work-adapter.md": 420,
+        "references/upstream.json": 420,
+        "references/runtime-requirements.txt": 420
+      }
+    },
+    {
+      "name": "ponytail",
+      "title_fa": "Ponytail",
+      "role_fa": "راه‌حل ساده، محدود و کامل برای پیاده‌سازی",
+      "capabilities_fa": [
+        "انتخاب روش lite/full/ultra بر اساس راهنمای واقعی",
+        "کاهش پیچیدگی غیرضروری در کار محدود",
+        "حفظ رفتار کامل و معیارهای پذیرش",
+        "استفاده به‌عنوان روش انجام کار، بدون سرویس دائمی"
+      ],
+      "limits_fa": [
+        "سادگی مجوز حذف قابلیت یا توضیح درخواست‌شده نیست",
+        "برای تحلیل عمیق مهندسی معکوس خودکار انتخاب نمی‌شود",
+        "حالت دائمی میزبان یا hook خودکار ندارد"
+      ],
+      "original_installed_path": "/root/.codex/skills/remote-skills/skill-6ac71cd300cc81919b6554f4ffcee9de",
+      "payload": "payload/skills/ponytail",
+      "source": {
+        "name": "ponytail",
+        "repository": "https://github.com/DietrichGebert/ponytail",
+        "commit": "b088b2df6e08d4306c6a3c3d575fe38c2d2d2989",
+        "branch": "main",
+        "source_archive_sha256": "872e626d15a42a76ebc70f4718190cee1788d37a875de37668e0ab51ccf77344",
+        "source_archive_bytes": 9380599,
+        "license": "MIT",
+        "retrieved_utc": "2026-10-08",
+        "adapter_name": "ponytail",
+        "entry": "skills/ponytail/SKILL.md",
+        "bundle_sha256": "d77865973b8c1ce2fab7b8b8497d08b2eeeb63426e6a72524b57894e0f383dc1",
+        "bundled_files": 127
+      },
+      "entrypoints": [
+        "assets/upstream.tgz",
+        "references/upstream.json",
+        "scripts/tool.py"
+      ],
+      "files": {
+        "SKILL.md": "0343bc009abae8e289ac433a01206a0ecaf154af50c42d73e08b56a6dfffa15e",
+        "agents/openai.yaml": "ae1b1b88148728929584f4e80f877c70050033cd60f4232b81711dbae5a0ac01",
+        "assets/icon.svg": "8936b24f674a1250d999e2c2b5901374fb4240426f32bd1ae340c352a90d617d",
+        "assets/upstream.tgz": "d77865973b8c1ce2fab7b8b8497d08b2eeeb63426e6a72524b57894e0f383dc1",
+        "references/bundle-files.txt": "ee7aa42b8169beaf22d95781a72c213d33682ad12b93da2f92cdfa4435e68a34",
+        "references/upstream.json": "1fe52fb91417d8d620d1b3d3632fb3868549a333b8e188527640cc86219174f1",
+        "references/verification.json": "a0ed75e1bcb8aaaad50643b563062d1035cc3e064b2e3a503df88197c6448fb3",
+        "references/work-adapter.md": "f3eef3f841d708f4f6d8126be9d6e5d5de31e88af3e917b1e735b4ab3ab5566d",
+        "scripts/tool.py": "6397b3d30dbd43d9cd8fe00ac3567983c779474ee67861c37d6ab51a3d29f48e"
+      },
+      "modes": {
+        "SKILL.md": 420,
+        "assets/icon.svg": 420,
+        "assets/upstream.tgz": 420,
+        "agents/openai.yaml": 420,
+        "scripts/tool.py": 420,
+        "references/bundle-files.txt": 420,
+        "references/verification.json": 420,
+        "references/work-adapter.md": 420,
+        "references/upstream.json": 420
+      }
+    },
+    {
+      "name": "task-observer",
+      "title_fa": "Task Observer",
+      "role_fa": "بازنگری کار انجام‌شده و پیشنهاد بهبود",
+      "capabilities_fa": [
+        "جمع‌بندی خطاها و الگوهای تکرارشونده از شواهد",
+        "پیشنهاد بهبود اسکیل و workflow",
+        "تفکیک مشاهده از حدس و توصیه",
+        "کارکرد مستقل و انتخابی پس از انجام کار"
+      ],
+      "limits_fa": [
+        "ضبط همهٔ پیام‌ها خودکار فعال نیست",
+        "داور صحت فنی برنامه نیست",
+        "اسکیل شخصی یا سیستمی را بی‌درخواست تغییر نمی‌دهد"
+      ],
+      "original_installed_path": "/root/.codex/skills/remote-skills/skill-6ac71c98562c8191ab7f323ed161b1e1",
+      "payload": "payload/skills/task-observer",
+      "source": {
+        "name": "task-observer",
+        "repository": "https://github.com/rebelytics/one-skill-to-rule-them-all",
+        "commit": "da860265ae968bdc6bb13b96c2c75fcb61176b72",
+        "branch": "main",
+        "source_archive_sha256": "24e9608edda17d39841527a49a16f7a6b6b7226e70006e8809d6199444a66afa",
+        "source_archive_bytes": 3356368,
+        "license": "CC-BY-4.0",
+        "retrieved_utc": "2026-10-08",
+        "adapter_name": "task-observer",
+        "entry": "SKILL.md",
+        "bundle_sha256": "745fee6be80ff645e41227679209626346f93df0c912ea6fb23fca9f87064712",
+        "bundled_files": 27
+      },
+      "entrypoints": [
+        "assets/upstream.tgz",
+        "references/upstream.json",
+        "scripts/tool.py"
+      ],
+      "files": {
+        "SKILL.md": "5b404bad56b1832a45922bf1de79ecc205f3f3b83e51db10a09782ee8a274e03",
+        "agents/openai.yaml": "d8d679ab5abed9e147283895661875d771a960faa3baca6dcc31ec29c5ae3683",
+        "assets/icon.svg": "9be88f8dd4c5e658961515c71389eafd45142ffa68bcae58e8dcff57d178ed91",
+        "assets/upstream.tgz": "745fee6be80ff645e41227679209626346f93df0c912ea6fb23fca9f87064712",
+        "references/bundle-files.txt": "76dcd494da911f568da709e9e9c343c6f41586b0a2792bebd7f2e9c5802032bf",
+        "references/upstream.json": "cf12d57a171a981e4753c25464e1f63ef98d17d2f47c2f1dc25df2e97e4417cf",
+        "references/verification.json": "09cd35d96e905d820135df2006a96a993e8bc9e83a468c4a020afe490a48eb4f",
+        "references/work-adapter.md": "42e6387694b57334c9199ac1eade80ef06d0cf2881e17af7d1b365bc7c14e63b",
+        "scripts/tool.py": "6397b3d30dbd43d9cd8fe00ac3567983c779474ee67861c37d6ab51a3d29f48e"
+      },
+      "modes": {
+        "SKILL.md": 420,
+        "assets/icon.svg": 420,
+        "assets/upstream.tgz": 420,
+        "agents/openai.yaml": 420,
+        "scripts/tool.py": 420,
+        "references/bundle-files.txt": 420,
+        "references/verification.json": 420,
+        "references/work-adapter.md": 420,
+        "references/upstream.json": 420
+      }
+    },
+    {
+      "name": "claude-mem",
+      "title_fa": "Claude-Mem",
+      "role_fa": "حافظهٔ اختیاری پروژه در runtime مستقل",
+      "capabilities_fa": [
+        "بازیابی منابع و CLI نسخهٔ مشخص",
+        "worker و پایگاه دادهٔ محلی در صورت نیاز واقعی",
+        "استفاده از integrationهای بالادستی متناسب با میزبان",
+        "جداکردن دادهٔ ضروری پروژه از حافظهٔ کمکی"
+      ],
+      "limits_fa": [
+        "نصب به معنی ضبط خودکار گفتگو در ChatGPT نیست",
+        "کارکرد model-driven ingestion به مدل و تنظیم معتبر نیاز دارد",
+        "worker بدون درخواست مربوط به حافظه روشن نمی‌شود"
+      ],
+      "original_installed_path": "/root/.codex/skills/remote-skills/skill-6ac71eaecfe48191b635972055f0cb33",
+      "payload": "payload/skills/claude-mem",
+      "source": {
+        "name": "claude-mem",
+        "repository": "https://github.com/thedotmack/claude-mem",
+        "commit": "71ddd11735d6dc38a6356fe376921fc216f2aa38",
+        "branch": "main",
+        "source_archive_sha256": "fe3b4a0770f264bbf788eb1022f3094d31ea16bdc930e0c6db304538667b8a34",
+        "source_archive_bytes": 140036703,
+        "license": "Apache-2.0",
+        "retrieved_utc": "2026-10-08",
+        "adapter_name": "claude-mem",
+        "entry": "README.md",
+        "bundle_sha256": "b3975899da0d0299b60f32dc050af18d0ac7d79259ee4f8d52ee2bd28b58541e",
+        "bundled_files": 1191,
+        "npm_runtime": "claude-mem@13.34.2",
+        "bun_runtime": "@oven/bun-linux-x64@1.4.2"
+      },
+      "entrypoints": [
+        "assets/upstream.tgz",
+        "references/package-lock.json",
+        "references/upstream.json",
+        "scripts/smoke_worker.py",
+        "scripts/tool.py"
+      ],
+      "files": {
+        "SKILL.md": "db7501a6656e1cb2e557344a28522282790f76b7f8dc91403b6f8db32e9ab13d",
+        "agents/openai.yaml": "f548300e14bf073f56e6eb97707c68e83c8fd79eee7a1aab5c5b590101c7dc6b",
+        "assets/icon.svg": "8936b24f674a1250d999e2c2b5901374fb4240426f32bd1ae340c352a90d617d",
+        "assets/upstream.tgz": "b3975899da0d0299b60f32dc050af18d0ac7d79259ee4f8d52ee2bd28b58541e",
+        "references/bundle-files.txt": "3cd9ba40e40d787805304fd5e15dc67eaf9763160c48c1a586387642e5428b2e",
+        "references/package-lock.json": "7ae53e22effd8f367b4fb6387c8971880deee8748a9f8a27751562d959513215",
+        "references/package.json": "7336af2158b32568c226185bb89c2ddeb6fbc092765112a521690cc610075877",
+        "references/upstream.json": "9563d68099dbbb67fee3b22c942a0c160970e96df12caad1e3cacf76bc630f3b",
+        "references/verification.json": "6a80238cefd4beefc46aed99d137b9c0609bd5c705a0dadd143d3fb5edb263bc",
+        "references/work-adapter.md": "3e378bc0a61ef03de63594f4a11a8c30e673eefd1125d696d368185f3030df0c",
+        "scripts/smoke_worker.py": "603c519e88a55ce026a6a4fe3c67b6e20abcf5b2622936e5c224800c59a9d133",
+        "scripts/tool.py": "7d9e5e25ca8657285eec65d8fcb434bc0f71ddcfd23140a25db242c25320ec6d"
+      },
+      "modes": {
+        "SKILL.md": 420,
+        "assets/icon.svg": 420,
+        "assets/upstream.tgz": 420,
+        "agents/openai.yaml": 420,
+        "scripts/tool.py": 420,
+        "scripts/smoke_worker.py": 420,
+        "references/bundle-files.txt": 420,
+        "references/package.json": 420,
+        "references/verification.json": 420,
+        "references/work-adapter.md": 420,
+        "references/upstream.json": 420,
+        "references/package-lock.json": 420
+      }
+    },
+    {
+      "name": "headroom",
+      "title_fa": "Headroom",
+      "role_fa": "مدیریت حجم context در برنامهٔ LLM متعلق به کاربر",
+      "capabilities_fa": [
+        "CLI/SDK مستقل با قابلیت‌های core، code و MCP پین‌شده",
+        "کاهش حجم ورودی/خروجی با نگهداری اصل داده",
+        "انتخاب فقط در صورت سازگاری با نیاز دقت",
+        "استفاده در درخواست‌های خارجی خود برنامه"
+      ],
+      "limits_fa": [
+        "context داخلی یا هزینهٔ همین گفتگوی میزبان را تغییر نمی‌دهد",
+        "در حالت توضیح کامل یا شواهد دقیق حذف می‌شود",
+        "extras مربوط به ML/proxy/embeddings لزوماً نصب نیستند"
+      ],
+      "original_installed_path": "/root/.codex/skills/remote-skills/skill-6ac71d4741008191b4c129b26f7ed54e",
+      "payload": "payload/skills/headroom",
+      "source": {
+        "name": "headroom",
+        "repository": "https://github.com/headroomlabs-ai/headroom",
+        "commit": "3c418f6f0b190ad1060413c0eadd77f20ab3cf46",
+        "branch": "main",
+        "source_archive_sha256": "e36cde82561134ebd1865cf96a43b005d5caa2035ef01194086b0e0c54c5b0a3",
+        "source_archive_bytes": 35496603,
+        "license": "Apache-2.0",
+        "retrieved_utc": "2026-10-08",
+        "adapter_name": "headroom",
+        "entry": "README.md",
+        "python_requirement": "headroom-ai[code,mcp]==0.40.0",
+        "bundle_sha256": "182b47404ded5c505af8ae9bbf39c062df8ea016f7b144b99206d448b2ca5d04",
+        "bundled_files": 1173
+      },
+      "entrypoints": [
+        "assets/upstream.tgz",
+        "references/runtime-requirements.txt",
+        "references/upstream.json",
+        "scripts/smoke_test.py",
+        "scripts/tool.py"
+      ],
+      "files": {
+        "SKILL.md": "82cc0c5c6289ae175de4cd323bcb1e575539ec1d74719653c116ac399158a7a6",
+        "agents/openai.yaml": "3854bbe5e60826a9619868c9571626bbc36eed8e6941794a923d6e27b0584429",
+        "assets/icon.svg": "8936b24f674a1250d999e2c2b5901374fb4240426f32bd1ae340c352a90d617d",
+        "assets/upstream.tgz": "182b47404ded5c505af8ae9bbf39c062df8ea016f7b144b99206d448b2ca5d04",
+        "references/bundle-files.txt": "6f789a4ee7e9e2b9ea84dcd6d2630148dc9ea0f8558b625192e3794b98b4fb7e",
+        "references/runtime-requirements.txt": "5d6fa27be60ac5c0f3309f03b14b5660c79721834ad31b24f2aabe5f80e32b70",
+        "references/upstream.json": "4b3631c0c5d02774b22d4adfdb375cb471e80865dbbeaa9c93b4cb3957337889",
+        "references/verification.json": "e887581ad597cf60bdcd3938a8dac301efbad12139e4f61e9b924d454b0e69cf",
+        "references/work-adapter.md": "03bfe87b5a0876213bb16f86a3c84c5c182496b4daec0ac8d3d272ea839b2156",
+        "scripts/smoke_test.py": "4933a16dd686f964e4c7678f638173451619e9ba4bda8fe6ea1d507678d13ac4",
+        "scripts/tool.py": "6397b3d30dbd43d9cd8fe00ac3567983c779474ee67861c37d6ab51a3d29f48e"
+      },
+      "modes": {
+        "SKILL.md": 420,
+        "assets/icon.svg": 420,
+        "assets/upstream.tgz": 420,
+        "agents/openai.yaml": 420,
+        "scripts/smoke_test.py": 420,
+        "scripts/tool.py": 420,
+        "references/bundle-files.txt": 420,
+        "references/verification.json": 420,
+        "references/work-adapter.md": 420,
+        "references/upstream.json": 420,
+        "references/runtime-requirements.txt": 420
+      }
+    },
+    {
+      "name": "omniroute",
+      "title_fa": "OmniRoute",
+      "role_fa": "درگاه اختیاری مدل‌ها برای برنامهٔ خارجی",
+      "capabilities_fa": [
+        "gateway مستقل با endpoint محلی و انتخاب provider",
+        "پشتیبانی routing/fallback در محدودهٔ سرویس انتخاب‌شده",
+        "health و آزمون inference جداگانه",
+        "کلیدهای خصوصی جدا و اتصال فقط برای کار مجاز"
+      ],
+      "limits_fa": [
+        "مدل همین گفتگو را عوض نمی‌کند؛ health اثبات دسترسی مدل نیست",
+        "نصب کامل می‌تواند حدود ۲٫۵ گیگابایت باشد",
+        "مجوز و کلید تاریخی و طرح رایگان به حساب مقصد منتقل نمی‌شوند"
+      ],
+      "original_installed_path": "/root/.codex/skills/remote-skills/skill-6ac7268f46c88191982f8b1932ea33eb",
+      "payload": "payload/skills/omniroute",
+      "source": {
+        "repository": "https://github.com/diegosouzapw/OmniRoute",
+        "npm_version": "3.8.51",
+        "node_engines": {
+          "node": ">=22.22.2 <23 || >=24.0.0 <27"
+        },
+        "tarball": "https://registry.npmjs.org/omniroute/-/omniroute-3.8.51.tgz",
+        "integrity": "sha512-VwwSt+bP9lJiPJXFJMz0nNGGuoewPZU3nFe1SLuO11ADgdSwTegGCxhg8Ov75+31m/cocPxHiO63zygn1XQ0MQ==",
+        "license": "MIT"
+      },
+      "entrypoints": [
+        "references/package-lock.json",
+        "references/upstream.json",
+        "scripts/authenticate.py",
+        "scripts/gateway.py",
+        "scripts/test_openrouter.py"
+      ],
+      "files": {
+        "SKILL.md": "131664fa074c489c7378d824a50e12ed535067e9ec365ce742a622d473eec763",
+        "agents/openai.yaml": "55742bd1a3828635af4a1772c873518ada58670da41b7ed65bbb7033c2a1587c",
+        "assets/icon.svg": "72343cc4b66256ae7de8474c7cad14e711ad84a94c473732a44f96a56124c42d",
+        "references/LICENSE-MIT.txt": "5f3caa52b2c2ce5dfb40c85404a370d23b6dc3e26a1447d17dc7e56f773b91de",
+        "references/authentication-verification.json": "eb50b72c6c36779594cee55a5e72c3a940ce1c75002e6b3ce44bed8fe77280ba",
+        "references/background-policy.json": "01a8b27b346eee6a9da5fbfeb154152a08a30dea4930979bf048264947a4d399",
+        "references/openrouter-verification.json": "fb9a6371bb72ecba4e43390ad481f2f95fafce311adc4348ec754bb850480a6d",
+        "references/package-lock.json": "de9e4972a8fca5bac4e0abf76478b4f891f2fcebd7111fa31e456b4183c5a6fc",
+        "references/package.json": "e502687530b71caf8556c45f07e558608f1db73e87a24c628b495d8429a5dff0",
+        "references/upstream.json": "54052bf8933f25d28e95d7a0c146a6b0dde47dfbf3d9c84933dc3a7bb40486db",
+        "references/verification.json": "8da3e970abfe045b1a571a7ec5cabc385d5122d88c89c1870d5102fbd56db154",
+        "scripts/authenticate.py": "34f1ced514ea581520bae5781dcf8d95986ead7ba16359856b5b2d80aae88806",
+        "scripts/gateway.py": "aed319b3419a51d0329827c02efbdcd0ebd3237a3e77acd30a5ac2fe94c8d248",
+        "scripts/test_openrouter.py": "8c17fea4ecdbf8e4bcf1684dc2e5dc9ea5481f0c846c0e926d390c9a6bcee8dc"
+      },
+      "modes": {
+        "SKILL.md": 420,
+        "assets/icon.svg": 420,
+        "agents/openai.yaml": 420,
+        "scripts/authenticate.py": 420,
+        "scripts/test_openrouter.py": 420,
+        "scripts/gateway.py": 420,
+        "references/package.json": 420,
+        "references/verification.json": 420,
+        "references/openrouter-verification.json": 420,
+        "references/background-policy.json": 420,
+        "references/upstream.json": 420,
+        "references/authentication-verification.json": 420,
+        "references/LICENSE-MIT.txt": 420,
+        "references/package-lock.json": 420
+      }
+    },
+    {
+      "name": "reverse-orchestrator",
+      "title_fa": "مهندسی معکوس",
+      "role_fa": "هماهنگ‌کنندهٔ پروندهٔ تحلیل، بازسازی و تست",
+      "capabilities_fa": [
+        "ورودی تغییرناپذیر با SHA-256، case، timeline و شواهد",
+        "مسیریابی به Reverse Skill، Apktool، Android Test و کاتالوگ",
+        "اجرای REA داخلی با ثبت هر فرمان و حفظ خطاهای قبلی",
+        "بررسی یکپارچگی، گزارش و review؛ ادامهٔ پرونده و retry"
+      ],
+      "limits_fa": [
+        "موفقیت فرمان، صحت همهٔ برنامه را اثبات نمی‌کند",
+        "هر APK یا قالبی به همهٔ موتورهای خارجی دسترسی ندارد",
+        "گزارش باید مراحل مسدود، ردشده و آزمایش‌نشده را نگه دارد"
+      ],
+      "original_installed_path": "/root/.codex/skills/remote-skills/skill-6ac76bce67e88191943bd0e5a2989769",
+      "payload": "payload/skills/reverse-orchestrator",
+      "source": {
+        "origin": "authored-local",
+        "repository": null,
+        "public_identical_adapter_url": null,
+        "recovery": "Included exact payload; no public download URL is claimed"
+      },
+      "entrypoints": [
+        "backends/rea/assets/package-lock.json",
+        "backends/rea/references/release.json",
+        "backends/rea/scripts/rea.py",
+        "backends/rea/scripts/test_rea.py",
+        "scripts/orchestrate.py",
+        "scripts/self_check.py"
+      ],
+      "files": {
+        "SKILL.md": "02da7736313a2bfd7b373da27baa909cb0d8e13b8aef0fc0ac8eddfc10373569",
+        "agents/openai.yaml": "dffafa9075ca5a8d685b57c49d7b5bdc763d0b01f29827fcaba0cea45499dd51",
+        "assets/icon.svg": "d80a4c3e0fd2efa7af88433a53b25a92c78a644175c6669dd78fee50fb53acf6",
+        "backends/rea/GUIDE.md": "edaac507e96c4a67203592a2936f81f7d54f2112074f45b261ce0d408880a859",
+        "backends/rea/assets/LICENSE": "798f9e4d18e49b30bf2f12696c8ced73dc4e1413da375a333d01281543a1ea8b",
+        "backends/rea/assets/THIRD_PARTY_NOTICES.md": "c7db9545d34eb4dac7c0e270cb1a639dfd156d4d462a41bcf65cde71369c222c",
+        "backends/rea/assets/package-lock.json": "36f6ea352bb51d52e8304f36bf48ee8b7e289d7d73c01f0a0844d782ff99f7ea",
+        "backends/rea/assets/package.json": "da1af2e5c1dce78b671cedab11a12420163c7e52a33e4793dd1a15b90a119cb1",
+        "backends/rea/references/integration.md": "d9ecfb608ecba50d4e5ade324a7d55c76d077430448789378d4b5d6bdd319534",
+        "backends/rea/references/release.json": "e90428ef7404cbaf10da864ded19b07a077feadb4e128aa21fdd7093e5ec5e11",
+        "backends/rea/references/upstream/references/android-applications.md": "67a9237d76a5b736640c6404f5e1fe01d83369848142feb7e11d78f4a5e62732",
+        "backends/rea/references/upstream/references/connection-and-recovery.md": "3c5242947268153fca567429df86b9af87979cf102d478f0149d811d1bed70ed",
+        "backends/rea/references/upstream/references/evidence-workflows.md": "2bdee98a843d018cf850c706111bb74c459ba8640da00799e9208122e4d5ab80",
+        "backends/rea/references/upstream/references/javascript-applications.md": "aaa78502a3e95268f6269e75f373908045291fedf6ddd106001555ed06bb2bf6",
+        "backends/rea/references/upstream/references/native-and-artifacts.md": "18b8828aec6476be03ca92bdb9506c47cc9ef8c1415c37d33e4af2f8c55cf8f9",
+        "backends/rea/references/upstream/references/runtime-observation.md": "fea85e2005a8fd1c86a946eeede24c20e57592a1deb36576b45216e9854803c8",
+        "backends/rea/references/upstream/workflow.md": "fbcd39d6abe803cf7aa49c1880815bc8e22ba2af87a23681944f687bb7629eb1",
+        "backends/rea/references/verification.json": "8cc16ee61fc942cf0574d55897bf14dcf0e54ce4eaf3b4c7e289a3e46b5e0ab5",
+        "backends/rea/scripts/rea.py": "68ecd1185cd8c058397ecd1ad6ffc0a7b00cea3635542262b879b120108a02f4",
+        "backends/rea/scripts/test_rea.py": "ca0c49a72fc68f97e4f2f0e856c2f09eb68908aa56396f7b53a17eb1be165b0c",
+        "references/case-contract.md": "2bddc05aada3c4f23e9f3706ef4594ae385ee3bcbc3ada6ac2cc86bd123117c2",
+        "references/commands.md": "445a69eade9997780afb8876b71ce040db7ef846846e0fcaf857ce0255ca66b0",
+        "references/rea.md": "83f8177dd464d0bf0e91ccf10c3098e31a79e132de8f3a89dcd8e3e0f79d3528",
+        "references/routing.md": "f16317e73032e052ff171ecd07287282bde36330b52332524e785a22c5e411cb",
+        "references/scope-policy-verification.json": "6da5d11eb7fb0fb35ce229e289432fd2dbbba56ecf2658086da52983891dd8f1",
+        "scripts/orchestrate.py": "ef1f239d7f85f77a3c23856e99c055d0eb3c523e80e0bbc2de083511d738286d",
+        "scripts/self_check.py": "0ac81b25d6d50687a371b44a43030d109f63cd9cd11180ac58eda4dbbaeb6d18"
+      },
+      "modes": {
+        "SKILL.md": 420,
+        "assets/icon.svg": 420,
+        "agents/openai.yaml": 420,
+        "scripts/self_check.py": 420,
+        "scripts/orchestrate.py": 420,
+        "references/commands.md": 420,
+        "references/rea.md": 420,
+        "references/case-contract.md": 420,
+        "references/routing.md": 420,
+        "references/scope-policy-verification.json": 420,
+        "backends/rea/GUIDE.md": 420,
+        "backends/rea/assets/package.json": 420,
+        "backends/rea/assets/LICENSE": 420,
+        "backends/rea/assets/THIRD_PARTY_NOTICES.md": 420,
+        "backends/rea/assets/package-lock.json": 420,
+        "backends/rea/scripts/rea.py": 420,
+        "backends/rea/scripts/test_rea.py": 420,
+        "backends/rea/references/verification.json": 420,
+        "backends/rea/references/integration.md": 420,
+        "backends/rea/references/release.json": 420,
+        "backends/rea/references/upstream/workflow.md": 420,
+        "backends/rea/references/upstream/references/android-applications.md": 420,
+        "backends/rea/references/upstream/references/connection-and-recovery.md": 420,
+        "backends/rea/references/upstream/references/evidence-workflows.md": 420,
+        "backends/rea/references/upstream/references/javascript-applications.md": 420,
+        "backends/rea/references/upstream/references/native-and-artifacts.md": 420,
+        "backends/rea/references/upstream/references/runtime-observation.md": 420
+      }
+    },
+    {
+      "name": "reverse-skill",
+      "title_fa": "Reverse Skill",
+      "role_fa": "روش‌شناسی و راهنماهای تخصصی مهندسی معکوس",
+      "capabilities_fa": [
+        "راهنماهای APK/JADX، native/Ghidra/IDA، JS، .NET، پروتکل و دیگر قالب‌ها",
+        "router و case-init و case-guard و strict review واقعی",
+        "بستهٔ محلی با ۱۴۳ اختلاف دقیق نسبت به commit اصلی",
+        "استفاده از Apktool مشترک و حفظ مجوز جاری در ادامهٔ پرونده"
+      ],
+      "limits_fa": [
+        "وجود راهنما به معنی نصب تمام ابزارهای آن نیست",
+        "تحلیل محلی فایل ورودی نیازمند دروازهٔ جداگانهٔ project-license نیست",
+        "رد یا لغو صریح و محدودیت واقعی میزبان قابل حذف نیست"
+      ],
+      "original_installed_path": "/root/.codex/skills/remote-skills/skill-6ac71d2043388191bfba8ef78aa22006",
+      "payload": "payload/skills/reverse-skill",
+      "source": {
+        "name": "reverse-skill",
+        "repository": "https://github.com/zhaoxuya520/reverse-skill",
+        "commit": "cab634bd855fc287f6e420c1f36fd1a6b9245960",
+        "branch": "main",
+        "source_archive_sha256": "934ec470ce8b96211ca828ecf0fa20bd912956f4dc1b9204d9c6d55b5d3bdd0e",
+        "source_archive_bytes": 3763126,
+        "license": "MIT",
+        "retrieved_utc": "2026-10-08",
+        "adapter_name": "reverse-skill",
+        "entry": "skills/SKILL.md",
+        "bundle_sha256": "cdc399b9019b7061ac92f4e1507642b46b75ec84201edf7bb9e377744e529ab0",
+        "bundled_files": 599,
+        "customization": "task-inputs-v1+shared-apktool-v1+scope-policy-v2",
+        "customized_files": 143
+      },
+      "entrypoints": [
+        "assets/upstream.tgz",
+        "references/upstream.json",
+        "scripts/test_shared_apktool.py",
+        "scripts/tool.py",
+        "scripts/verify_workflow.py"
+      ],
+      "files": {
+        "SKILL.md": "dfd84a8d6e3a5f564800b70ee43d20eabe313133a2cdccc9c8abd50636ca62f1",
+        "agents/openai.yaml": "3820298547774ad554218dbc4584a464e453d9c28069679524e05c317fe85778",
+        "assets/icon.svg": "8936b24f674a1250d999e2c2b5901374fb4240426f32bd1ae340c352a90d617d",
+        "assets/upstream.tgz": "cdc399b9019b7061ac92f4e1507642b46b75ec84201edf7bb9e377744e529ab0",
+        "references/bundle-files.txt": "a2b2c7a37f479c3ce8b91502b2347fe7fed3f5140f995279f194ef711359b737",
+        "references/customization.json": "1fa3227aac7e34ac4bc870d12d2e105ddd5e5ae4106ba5397db85dbb6e65d225",
+        "references/scope-policy-verification.json": "248ecbd7b2aafef9920c93447aa949153fb5f13514f29a48980e67333a8ddd8f",
+        "references/shared-apktool-verification.json": "c12b0559a9045620f3187b734e5cdb5e0c8fbe738327a5b477867e94c52eb19d",
+        "references/upstream.json": "9aa111a5c9b448706862f83f68469d21426c3018b4bb676e69e1550778c3ee5c",
+        "references/verification.json": "45343f4f591f18ca0ed88c20e9f6a58e8c215d00a04b215a2eac023414a37439",
+        "references/work-adapter.md": "f961b51c8897d1fe3b0c760fac68bbb02d90dcb74ae4cbc7ea5e722f7f886266",
+        "scripts/test_shared_apktool.py": "8b70769e21eec5f16e59390dd9312094f9e28c0e4a27a018edd3b508638d029b",
+        "scripts/tool.py": "a71a69e18357af03504819fdea2b40dbff803245054aaa48167528b44dbf7d84",
+        "scripts/verify_workflow.py": "13da5fa4826abc13e294bdf6d9333797375af5c33cb7cb14ea869b4dfb7a9da2"
+      },
+      "modes": {
+        "SKILL.md": 420,
+        "assets/icon.svg": 420,
+        "assets/upstream.tgz": 420,
+        "agents/openai.yaml": 420,
+        "scripts/tool.py": 420,
+        "scripts/test_shared_apktool.py": 420,
+        "scripts/verify_workflow.py": 420,
+        "references/bundle-files.txt": 420,
+        "references/verification.json": 420,
+        "references/work-adapter.md": 420,
+        "references/upstream.json": 420,
+        "references/customization.json": 420,
+        "references/shared-apktool-verification.json": 420,
+        "references/scope-policy-verification.json": 420
+      }
+    },
+    {
+      "name": "apktool",
+      "title_fa": "Apktool",
+      "role_fa": "decode/build منابع، manifest و smali اندروید",
+      "capabilities_fa": [
+        "دانلود و بررسی هش JAR رسمی نسخهٔ 3.0.3 در صورت نبود cache",
+        "decode در پوشهٔ تازه و مدیریت framework مربوط به همان case",
+        "بازسازی APK با ثبت خروجی و خطا",
+        "یک provider مشترک برای تمام مصرف‌کننده‌ها"
+      ],
+      "limits_fa": [
+        "بازسازی smali همان بازیابی سورس اصلی Java/Kotlin نیست",
+        "خروجی build معمولاً بدون امضا است",
+        "امضای production و کلید اصلی کاربر از این اسکیل به دست نمی‌آید"
+      ],
+      "original_installed_path": "/root/.codex/skills/remote-skills/skill-6ac1478485448191839ff945808514ee",
+      "payload": "payload/skills/apktool",
+      "source": {
+        "repository": "https://github.com/iBotPeaches/Apktool",
+        "version": "3.0.3",
+        "download_url": "https://github.com/iBotPeaches/Apktool/releases/download/v3.0.3/apktool_3.0.3.jar",
+        "sha256": "dbf930b076c6b9be08d57c449cacefc3bdd6b71ebd59b3066fc0e1f5b14f9423",
+        "origin": "authored-adapter-for-upstream-tool"
+      },
+      "entrypoints": [
+        "scripts/apktool.py"
+      ],
+      "files": {
+        "SKILL.md": "56de614f8a3ecce4689b96b0dbb7ff146f621732ae3ac7d9549f4996237bbe89",
+        "agents/openai.yaml": "be1fa1bb68b53daea58fa59e7692042af7a28f31af25c7f36fcc2487265ee8d8",
+        "assets/icon.svg": "8936b24f674a1250d999e2c2b5901374fb4240426f32bd1ae340c352a90d617d",
+        "scripts/apktool.py": "2095dc6137c34436d226cedc97870430d804208b7ee2f2ecdfbaa72302be8a8b"
+      },
+      "modes": {
+        "SKILL.md": 420,
+        "assets/icon.svg": 420,
+        "agents/openai.yaml": 420,
+        "scripts/apktool.py": 420
+      }
+    },
+    {
+      "name": "android-test",
+      "title_fa": "Android Test",
+      "role_fa": "نصب، اجرای واقعی و آزمون اندروید",
+      "capabilities_fa": [
+        "بررسی API/ABI و انتخاب APK یا مجموعهٔ split سازگار",
+        "agent-device برای snapshot، تعامل، assertion، screenshot و logcat",
+        "مسیر Limrun محدود، local/Docker/CI و Snack مناسب prototype",
+        "مالکیت دستگاه، زمان، بودجه، tunnel و پاک‌سازی؛ واگذاری اختیاری به Artemis"
+      ],
+      "limits_fa": [
+        "Snippet وب و Snack جانشین آزمون APK نیستند",
+        "دستگاه، KVM یا حساب ابری را یک فایل Skill ایجاد نمی‌کند",
+        "کیت agent-device/SDK و احراز هویت یا زیرساخت مقصد جدا هستند"
+      ],
+      "original_installed_path": "/root/.codex/skills/remote-skills/skill-6ac2f920445081919dc3104f90a658ff",
+      "payload": "payload/skills/android-test",
+      "source": {
+        "origin": "authored-local",
+        "repository": null,
+        "related_sources": [
+          "https://github.com/callstack/agent-device",
+          "https://developer.android.com/tools",
+          "https://docs.limrun.com/docs/reference/cli",
+          "https://github.com/budtmo/docker-android",
+          "https://github.com/expo/snack"
+        ],
+        "agent_device_version": "0.21.20",
+        "limrun_cli_version": "0.35.1",
+        "public_identical_adapter_url": null
+      },
+      "entrypoints": [
+        "assets/snack-qa/App.js",
+        "scripts/android_test.py",
+        "scripts/bootstrap.py",
+        "scripts/docker_android.py",
+        "scripts/limrun_adb.py"
+      ],
+      "files": {
+        "SKILL.md": "1c736fc691146396dfcd26e748d4e4fbfd4ecffc321b911b092a086379c16ac0",
+        "agents/openai.yaml": "7b8476ff3a44c0d71e76fec0ac69cd57913ab2807336e6d2da88eea05332039e",
+        "assets/icon.svg": "e9301497fa98ef56aaca7ede0857b9a18dc06c34040f0679c609a6bf49b1d38b",
+        "assets/snack-qa/App.js": "10030793880522c485c176fced96d1b4f87d3dba04f0453ffb14a25588c683dc",
+        "assets/test-app/AndroidManifest.xml": "34b4d52f8e43b2b0072cdcbbd530bf0728a9b53736a94f0760e58643555a34da",
+        "assets/test-app/MainActivity.java": "e80b17ae9dfe721255b515e4536b8f0e5fa37fd0f79ccd4612157ee4bd61efff",
+        "assets/test-app/android-qa-demo.apk": "7769e4dee477a4adf36f0b150fc1a2c0e5df31a90a8621b9b9b9fe591b552b11",
+        "references/artemis.md": "b84fdb0a2916cfbbd79c105791d1cb32871f4f30eaf145d3785ad0e6a1c3a711",
+        "references/docker-android-pins.json": "064292714a9aa2fd3ade4a394dbcf40a9e6da6d247ecef64aa09008919d2440e",
+        "references/docker-android.md": "a0dda5124d62c4e411ce63654d4084e7034a8117f85dc49aac428b1cebad10a8",
+        "references/expo-snack.md": "e3d1d06e6d89178d7d7f78aa855a90978c320678168d4a196f06f04c8c5f7087",
+        "references/github-ci.md": "9586a5df83cc24a26ea62d0ddcd4fa358289d37803ac157a5e516a8805092699",
+        "references/runtime.md": "ff462eac645aab50ecb3e89f411d08542d351b34b9070d6ab9f2129c6f9923c3",
+        "references/saved-prerequisites.json": "21341c4fa135c4e3e13416e70eacf376c1ddcfcfe84375a7962fa24ee71bd27d",
+        "references/sdk-packages.json": "834e1641bf4c991f4a21a690929dad03d9754c6d81a55a06e96364d7251843ab",
+        "scripts/android_test.py": "2569eb31bc79dbe80987e643cf98d0275af590ca179af549017e2fc5ea18b351",
+        "scripts/bootstrap.py": "17a99a30be42dd868cd8dc3627c11c0ed34712ca8d8e7d92648b704a6b984488",
+        "scripts/docker_android.py": "a317afe4c575443e5f6f6d71c0026a81dd7705843c02041695956a3cc8f1d883",
+        "scripts/limrun_adb.py": "527169bf8bd7ac08c6de2e58d4f8b863ab9cf1c3f79b2cb6ed5d6d4b30f615e2"
+      },
+      "modes": {
+        "SKILL.md": 420,
+        "assets/icon.svg": 420,
+        "agents/openai.yaml": 420,
+        "scripts/bootstrap.py": 420,
+        "scripts/limrun_adb.py": 420,
+        "scripts/android_test.py": 420,
+        "scripts/docker_android.py": 420,
+        "references/saved-prerequisites.json": 420,
+        "references/runtime.md": 420,
+        "references/sdk-packages.json": 420,
+        "references/expo-snack.md": 420,
+        "references/docker-android.md": 420,
+        "references/github-ci.md": 420,
+        "references/docker-android-pins.json": 420,
+        "references/artemis.md": 420,
+        "assets/snack-qa/App.js": 420,
+        "assets/test-app/MainActivity.java": 420,
+        "assets/test-app/android-qa-demo.apk": 420,
+        "assets/test-app/AndroidManifest.xml": 420
+      }
+    },
+    {
+      "name": "awesome-hacking",
+      "title_fa": "Awesome Hacking",
+      "role_fa": "کاتالوگ انتخاب ابزار و منابع امنیتی",
+      "capabilities_fa": [
+        "جست‌وجوی محلی در فهرست پین‌شده با نگاشت موضوعات فارسی",
+        "پیداکردن منابع مرتبط Android، reversing و تحلیل",
+        "راهنمای انتخاب محدود ابزار متناسب با پرونده",
+        "بررسی منبع رسمی ابزار انتخاب‌شده قبل از نصب"
+      ],
+      "limits_fa": [
+        "تمام ابزارهای لینک‌شده نصب نشده‌اند",
+        "محتوای همهٔ مخزن‌های لینک‌شده آفلاین نیست",
+        "هر ابزار وابستگی و مجوز مستقل خودش را دارد"
+      ],
+      "original_installed_path": "/root/.codex/skills/remote-skills/skill-6ac1d0d647c881918fe7f6d6d80105e9",
+      "payload": "payload/skills/awesome-hacking",
+      "source": {
+        "repository": "https://github.com/Hack-with-Github/Awesome-Hacking",
+        "branch": "master",
+        "commit": "b2bb13aa69b4f568a1bab0cbb17b7a00a350dc36",
+        "commit_date": "2026-07-26T08:59:02+05:30",
+        "reviewed_on": "2026-10-04",
+        "license": "CC0-1.0",
+        "scope": "Top-level catalogue snapshot only; linked repositories and their tools are not bundled or installed."
+      },
+      "entrypoints": [
+        "scripts/catalog.py"
+      ],
+      "files": {
+        "SKILL.md": "60c5cf2905e3d951d1b26e2652aa187f0904c04ea03d69bb3138dd81489ff7cc",
+        "agents/openai.yaml": "b982b503c78ec8f166cd0a917d19b9243fce37e7291bf114cd2011ff9453b3b8",
+        "assets/icon.svg": "83edb7ff1fcb54461e60f8bab4147bf6e24b4f9bb9e5d29283c614f40b811039",
+        "references/CC0-LICENSE.txt": "36ffd9dc085d529a7e60e1276d73ae5a030b020313e6c5408593a6ae2af39673",
+        "references/catalog.md": "177bc19d9d94c59644b561ad3e13f390ae83a155533edbefc00df4229dd6d1dd",
+        "references/source.json": "7b1756674ab5f9015e286b226ed4703914a42613294e7859af03d7ac5c019962",
+        "scripts/catalog.py": "2ef556b62aa7b0752660dc0a1a8dd8d12ed7d5fc05da1276f22e0851b02f1b2a"
+      },
+      "modes": {
+        "SKILL.md": 420,
+        "assets/icon.svg": 420,
+        "agents/openai.yaml": 420,
+        "scripts/catalog.py": 420,
+        "references/catalog.md": 420,
+        "references/CC0-LICENSE.txt": 420,
+        "references/source.json": 420
+      }
+    },
+    {
+      "name": "artemis-android",
+      "title_fa": "Artemis Android",
+      "role_fa": "کاوش اختیاری UI اندروید با دستور زبان طبیعی",
+      "capabilities_fa": [
+        "اجرای محدود Flash/Pro و trace/diagnostics",
+        "runtime پین‌شده و UI قابل‌بازیابی با uv و npm",
+        "استفاده از serial تأییدشدهٔ Android Test و یک کنترل‌کنندهٔ UI",
+        "ثبت execution_completed جدا از assertion و app pass"
+      ],
+      "limits_fa": [
+        "به دستگاه ADB و مدل/credential معتبر جداگانه نیاز دارد",
+        "دستگاه ابری تأمین یا حذف نمی‌کند؛ مالکیت زیرساخت با Android Test است",
+        "اتصال خودکار تا آزمون واقعی device+model تأیید نشده باقی می‌ماند"
+      ],
+      "original_installed_path": "/root/.codex/skills/remote-skills/skill-6ad1a8364408819195249234a7d06750",
+      "payload": "payload/skills/artemis-android",
+      "source": {
+        "repository": "https://github.com/google/artemis",
+        "commit": "351ca8422f7b5b54e80a9c1ce03a222e02415b6b",
+        "origin": "authored-adapter-for-upstream-tool",
+        "python": ">=3.12"
+      },
+      "entrypoints": [
+        "scripts/artemis_work.py",
+        "scripts/install.py",
+        "scripts/test_adapter.py"
+      ],
+      "files": {
+        "SKILL.md": "bf4f728eff83599183c3a65961de67d7b3ebab4628f8734d713f096cc9d519ab",
+        "agents/openai.yaml": "ddd69f02511276e3e23fbfdcdec8f7ad23541462f17f260a3a182aae4b782b88",
+        "assets/icon.svg": "fbb6c7314886573cd56c3f86884a65afe3b5f4ce4bf1ee6baeeeb1fa50aea7a4",
+        "references/runtime.md": "c1f58cb3440d4c350032d95387849c79e074e6f02b82fb0f9ac39158b8b6f0a4",
+        "references/verification.json": "4fbc21a2c7f6aab025984078a35afa7515763ff38bcbcb4f6e20d9892a6da1da",
+        "scripts/artemis_work.py": "33f52b50361a0ae3ee034537a3af3b4e88fae8094fe7278dc8a0cbd64a551563",
+        "scripts/install.py": "ec9a6e7fb01e49b67618a1aa069c6c2fb0cbd3523d004a23512a4a7283ad5d39",
+        "scripts/test_adapter.py": "44c4cf9a0b79a3a689c10e1505b1c41898c2ff86c99eddf8c676642459c57b33"
+      },
+      "modes": {
+        "SKILL.md": 420,
+        "assets/icon.svg": 420,
+        "agents/openai.yaml": 420,
+        "scripts/test_adapter.py": 420,
+        "scripts/install.py": 420,
+        "scripts/artemis_work.py": 420,
+        "references/runtime.md": 420,
+        "references/verification.json": 420
+      }
+    }
+  ],
+  "tools": {
+    "rea": {
+      "version": "6.7.0",
+      "source": "https://github.com/morluto/rea",
+      "package": "rea-agents",
+      "archive": "rea-agents-6.7.0.tgz",
+      "sha256": "20958a66dba1a011e50a486beb9463a343128ed368c984f94065362c13f51f90",
+      "integrity": "sha512-yhIx2ioJYYT1C/tONfYeitC6LhnKmCh+ZwRUOgYuhSc733lGhkkt73zhug9WmLgxoMdKuqIYGCoBfD4fXkOhFw==",
+      "jadx": {
+        "version": "0.7.1",
+        "url": "https://github.com/1013503897/jadx-headless-mcp/releases/download/v0.7.1/jadx-headless-mcp-0.7.1-all.jar",
+        "sha256": "6e5eacf500b64292bfb73c49797c1958f6ee44646e43e868039ae7feb573ff75"
+      },
+      "archive_url": "https://registry.npmjs.org/rea-agents/-/rea-agents-6.7.0.tgz"
+    },
+    "apktool": {
+      "repository": "https://github.com/iBotPeaches/Apktool",
+      "version": "3.0.3",
+      "download_url": "https://github.com/iBotPeaches/Apktool/releases/download/v3.0.3/apktool_3.0.3.jar",
+      "sha256": "dbf930b076c6b9be08d57c449cacefc3bdd6b71ebd59b3066fc0e1f5b14f9423",
+      "origin": "authored-adapter-for-upstream-tool"
+    },
+    "android_sdk": {
+      "host": "linux-x86_64",
+      "agent_device_version": "0.21.20",
+      "avd": "Work_Android_30",
+      "packages": [
+        {
+          "name": "emulator-linux.zip",
+          "url": "https://dl.google.com/android/repository/emulator-linux_x64-16428233.zip",
+          "sha1": "cd7362ea55dfb86a418958138dc396e74165dd01",
+          "size": 349654171,
+          "destination": ".",
+          "sha256": "b08fc43d8608d2955f607f1b287beb525041e730086bdca3af152accac3af9c1",
+          "installed_check": "emulator/source.properties"
+        },
+        {
+          "name": "commandline-tools.zip",
+          "url": "https://dl.google.com/android/repository/commandlinetools-linux-11076708_latest.zip",
+          "sha1": "d313adb7aedccf6cf0cfca51ec180f0059f5f8f8",
+          "size": 153607504,
+          "destination": "cmdline-tools",
+          "rename": [
+            "cmdline-tools/cmdline-tools",
+            "cmdline-tools/12.0"
+          ],
+          "sha256": "2d2d50857e4eb553af5a6dc3ad507a17adf43d115264b1afc116f95c92e5e258",
+          "installed_check": "cmdline-tools/12.0/source.properties"
+        },
+        {
+          "name": "android-30-google-apis.zip",
+          "url": "https://dl.google.com/android/repository/sys-img/google_apis/x86_64-30_r16.zip",
+          "sha1": "6ae21030eaadc041078444d3798e4b399f3e787d",
+          "size": 1438186618,
+          "destination": "system-images/android-30/google_apis",
+          "sha256": "daae27654be74ae83a484daea4db2c0c77b4f4ad661a645bd5f36d96ce03e4d5",
+          "installed_check": "system-images/android-30/google_apis/x86_64/source.properties",
+          "parts": [
+            {
+              "name": "android-30-google-apis.zip.part01",
+              "size": 402653184,
+              "sha256": "611ff7b00a3f24ca6a5781f2285272c8b001881f0ef01efc0bef96f31d9eb35f"
+            },
+            {
+              "name": "android-30-google-apis.zip.part02",
+              "size": 402653184,
+              "sha256": "3e9eb97317869adf58fabe549bddbe39794ea01a18040da6ee9276df7718cbe2"
+            },
+            {
+              "name": "android-30-google-apis.zip.part03",
+              "size": 402653184,
+              "sha256": "39fac4651a209fcd0b01505564519f6177a85c355854ad5cb3d3d42f522fba94"
+            },
+            {
+              "name": "android-30-google-apis.zip.part04",
+              "size": 230227066,
+              "sha256": "cf1153625a6625c71c65051585153b4b83f8b31b3b7dc4edebd8bd69f22a6727"
+            }
+          ]
+        },
+        {
+          "name": "build-tools-35.zip",
+          "url": "https://dl.google.com/android/repository/build-tools_r35_linux.zip",
+          "sha1": "2cfaa0bbb2336e9ec18ed3ecea84fa2e2af607bc",
+          "size": 61958799,
+          "destination": "build-tools",
+          "rename": [
+            "build-tools/android-15",
+            "build-tools/35.0.0"
+          ],
+          "installed_check": "build-tools/35.0.0/source.properties",
+          "sha256": "bd3a4966912eb8b30ed0d00b0cda6b6543b949d5ffe00bea54c04c81e1561d88"
+        },
+        {
+          "name": "platform-30.zip",
+          "url": "https://dl.google.com/android/repository/platform-30_r03.zip",
+          "sha1": "e7c6280901dcfa511af098d67dd88c4dfcbc6ea2",
+          "size": 52328361,
+          "destination": "platforms",
+          "rename": [
+            "platforms/android-11",
+            "platforms/android-30"
+          ],
+          "installed_check": "platforms/android-30/source.properties",
+          "sha256": "f3f5b75744dbf6ee6ed3e8174a71e513bfee502d0bc3463ea97e517bff68d84e"
+        }
+      ],
+      "native_dependency": {
+        "name": "libxkbfile1-noble-amd64.deb",
+        "url": "https://snapshot.ubuntu.com/ubuntu/20260828T000000Z/pool/main/libx/libxkbfile/libxkbfile1_1.1.0-1build4_amd64.deb",
+        "sha256": "22ac5b7dca740e606261cebdfaf1a07738e92ad3d123570694374ddb4d5afea2",
+        "size": 70010,
+        "distribution": "ubuntu",
+        "version": "24.04"
+      }
+    },
+    "docker_android": {
+      "docker_version": "29.8.2",
+      "compose_version": "5.6.0",
+      "upstream_commit": "5dc1471bd326ada1a5978675eb2732855d39ae54",
+      "archives": [
+        {
+          "file": "docker-29.8.2.tgz",
+          "size": 85591344,
+          "sha256": "995d1ef289677f74fd58d8d2c35727b6a4ee389c69db8638a3e42d0487aa5b0f",
+          "url": "https://download.docker.com/linux/static/stable/x86_64/docker-29.8.2.tgz"
+        },
+        {
+          "file": "docker-android-source.tar.gz",
+          "size": 26205492,
+          "sha256": "76baa16105b385904b9ee9acf8f1749443ca317f00e577e34636745396ca102c",
+          "url": "https://api.github.com/repos/budtmo/docker-android/tarball/5dc1471bd326ada1a5978675eb2732855d39ae54"
+        },
+        {
+          "file": "docker-compose-linux-x86_64",
+          "size": 32663526,
+          "sha256": "40343e21ca777173e69cff5dbafeb37c6f81f3b0d57d9e597f036e95eb63e76a",
+          "url": "https://github.com/docker/compose/releases/download/v5.6.0/docker-compose-linux-x86_64"
+        }
+      ],
+      "image": {
+        "image": "budtmo/docker-android@sha256:1bffbbed5d530284dd355eb73e863411b4a761bc55a00fa1e49fe4a013b6b24a",
+        "tag": "emulator_14.0",
+        "digest": "sha256:1bffbbed5d530284dd355eb73e863411b4a761bc55a00fa1e49fe4a013b6b24a",
+        "media_type": "application/vnd.oci.image.index.v1+json",
+        "platforms": [
+          {
+            "architecture": "amd64",
+            "os": "linux"
+          },
+          {
+            "architecture": "unknown",
+            "os": "unknown"
+          }
+        ],
+        "image_cached": false
+      },
+      "checksum_provenance": {
+        "compose": "Verified against official GitHub release asset SHA-256",
+        "docker_and_source": "Locally computed SHA-256 after complete HTTPS download and gzip/tar verification; recovery integrity pins, not vendor signature verification"
+      }
+    },
+    "agent_device": {
+      "repository": "https://github.com/callstack/agent-device",
+      "version": "0.21.20",
+      "npm": "https://www.npmjs.com/package/agent-device/v/0.21.20"
+    },
+    "limrun": {
+      "documentation": "https://docs.limrun.com/docs/reference/cli",
+      "cli_version": "0.35.1",
+      "plugin": "limrun-cloud; connected account access is not transferable"
+    }
+  },
+  "export_overlays": [
+    {
+      "skill": "claude-mem",
+      "path": "scripts/smoke_worker.py",
+      "reason": "Replace source-host /root with the receiving user home for portability",
+      "before_sha256": "b2d58aeef98acf733fa1aeb707a77ce6ebd9443b495d448442ee32ac760d3906",
+      "after_sha256": "603c519e88a55ce026a6a4fe3c67b6e20abcf5b2622936e5c224800c59a9d133"
+    }
+  ],
+  "direct_leader_dependencies": [
+    "gsd-core",
+    "agent-skills",
+    "graphify",
+    "ponytail",
+    "task-observer",
+    "claude-mem",
+    "headroom",
+    "omniroute",
+    "reverse-orchestrator"
+  ],
+  "reverse_core_dependencies": [
+    "reverse-skill",
+    "apktool",
+    "android-test",
+    "awesome-hacking"
+  ],
+  "optional_reverse_child": {
+    "artemis-android": "selected through Android Test",
+    "rea": "embedded tool; not a separate installed skill"
+  },
+  "default_runtime_policy": "Restore only selected missing runtimes. Do not start paid services, devices, workers or model calls during skill installation."
+}

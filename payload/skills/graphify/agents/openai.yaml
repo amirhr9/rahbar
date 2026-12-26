@@ -1,0 +1,13 @@
+interface:
+  display_name: Graphify
+  short_description: Map code and docs, visualize graphs and query via local MCP
+  default_prompt: Use $graphify independently for this task.
+  icon_small: assets/icon.svg
+  icon_large: assets/icon.svg
+policy:
+  allow_implicit_invocation: false
+  products:
+  - chatgpt
+  - codex
+  - api
+  - atlas

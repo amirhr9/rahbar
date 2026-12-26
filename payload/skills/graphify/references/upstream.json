@@ -1,0 +1,19 @@
+{
+  "name": "graphify",
+  "repository": "https://github.com/Graphify-Labs/graphify",
+  "commit": "6478eb71237c86ee5fb6a35c702835e987ca445d",
+  "branch": "v8",
+  "source_archive_sha256": "c4c3914c98bb55b2cb5be2d54290300bfad26a8cbc3b0d22a6640a02b81e22b5",
+  "source_archive_bytes": 12830027,
+  "license": "Apache-2.0",
+  "retrieved_utc": "2026-10-08",
+  "adapter_name": "graphify",
+  "entry": "README.md",
+  "python_requirement": "graphifyy[mcp,pdf,office]==0.9.80",
+  "bundle_sha256": "39eac3560cd33d8f21ece456a055c89f69dc0103a3ccca6b4b3d9b633a5cd6bc",
+  "bundled_files": 4,
+  "bundle_scope": "Upstream licenses plus authored local code/document/visualization/MCP operator guide",
+  "additional_python_requirements": [
+    "matplotlib==3.11.2"
+  ]
+}

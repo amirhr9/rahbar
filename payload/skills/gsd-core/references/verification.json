@@ -1,0 +1,23 @@
+{
+  "version": "1.16.0",
+  "date_utc": "2026-10-08",
+  "node": "v24.19.0",
+  "checks": {
+    "archive_integrity": "npm SHA-512 and local SHA-256 checked",
+    "skill_validation": "passed",
+    "official_codex_local_installer": "passed",
+    "workflow_count": 72,
+    "role_definition_count": 35,
+    "tool_checks_passed": 9,
+    "state_update_persisted": true,
+    "missing_plan_rejected": true,
+    "offline_cache_restore": "passed",
+    "independent_forward_test": "completed and incomplete quick tasks correctly distinguished; missing initialization artifacts correctly flagged; fixture remained read-only"
+  },
+  "not_tested": [
+    "native session hooks",
+    "standalone autonomous SDK runner",
+    "MCP service",
+    "real application build through an entire milestone"
+  ]
+}

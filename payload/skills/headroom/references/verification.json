@@ -1,0 +1,25 @@
+{
+  "checked_at": "2026-10-08",
+  "checks": {
+    "adapter_validation": "passed",
+    "source_integrity": "passed",
+    "source_restoration": "passed",
+    "json_compression": {
+      "fixture_records": 500,
+      "tokens_before_estimated": 18921,
+      "tokens_after_estimated": 8945,
+      "tokens_saved_estimated": 9976,
+      "error_id_267_retained": true,
+      "network_connections_blocked": true
+    }
+  },
+  "automatic_activation": false,
+  "not_tested": [
+    "Proxy and ML extras; not installed",
+    "MCP registration; not enabled"
+  ],
+  "limitations": [
+    "Tokenizer attempted a download despite offline flags; test blocked network and used token estimates",
+    "Native detector used Python fallback"
+  ]
+}

@@ -1,0 +1,13 @@
+interface:
+  display_name: Agent Skills
+  short_description: Load engineering, testing and review workflows on demand
+  default_prompt: Use $agent-skills independently for this task.
+  icon_small: assets/icon.svg
+  icon_large: assets/icon.svg
+policy:
+  allow_implicit_invocation: false
+  products:
+  - chatgpt
+  - codex
+  - api
+  - atlas

@@ -1,0 +1,13 @@
+interface:
+  display_name: Headroom
+  short_description: Compress tool outputs and retrieve original content
+  default_prompt: Use $headroom independently for this task.
+  icon_small: assets/icon.svg
+  icon_large: assets/icon.svg
+policy:
+  allow_implicit_invocation: false
+  products:
+  - chatgpt
+  - codex
+  - api
+  - atlas

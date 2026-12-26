@@ -1,0 +1,13 @@
+interface:
+  display_name: OmniRoute
+  short_description: Run and inspect an independent local AI gateway
+  default_prompt: Use $omniroute independently for my gateway task.
+  icon_small: assets/icon.svg
+  icon_large: assets/icon.svg
+policy:
+  allow_implicit_invocation: false
+  products:
+  - chatgpt
+  - codex
+  - api
+  - atlas

@@ -1,0 +1,12 @@
+{
+  "checked_at": "2026-10-08",
+  "checks": {
+    "adapter_validation": "passed",
+    "source_integrity": "passed",
+    "source_restoration": "passed",
+    "validate-skills.js": "25 skills checked \u2014 0 error(s), 0 warning(s) \u2014 PASSED",
+    "validate-reference-links.js": "25 skills checked \u2014 0 error(s) \u2014 PASSED"
+  },
+  "automatic_activation": false,
+  "not_tested": []
+}

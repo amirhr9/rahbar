@@ -1,0 +1,14 @@
+interface:
+  display_name: GSD Core
+  short_description: Plan, execute, verify and resume software projects
+  default_prompt: Use $gsd-core to plan and execute this project with verified milestones
+    and resumable state.
+  icon_small: assets/icon.svg
+  icon_large: assets/icon.svg
+policy:
+  products:
+  - chatgpt
+  - codex
+  - api
+  - atlas
+  allow_implicit_invocation: true

@@ -1,0 +1,6 @@
+{
+  "dependencies": {
+    "@oven/bun-linux-x64": "1.4.2",
+    "claude-mem": "^13.34.2"
+  }
+}

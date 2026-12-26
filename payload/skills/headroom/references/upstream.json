@@ -1,0 +1,15 @@
+{
+  "name": "headroom",
+  "repository": "https://github.com/headroomlabs-ai/headroom",
+  "commit": "3c418f6f0b190ad1060413c0eadd77f20ab3cf46",
+  "branch": "main",
+  "source_archive_sha256": "e36cde82561134ebd1865cf96a43b005d5caa2035ef01194086b0e0c54c5b0a3",
+  "source_archive_bytes": 35496603,
+  "license": "Apache-2.0",
+  "retrieved_utc": "2026-10-08",
+  "adapter_name": "headroom",
+  "entry": "README.md",
+  "python_requirement": "headroom-ai[code,mcp]==0.40.0",
+  "bundle_sha256": "182b47404ded5c505af8ae9bbf39c062df8ea016f7b144b99206d448b2ca5d04",
+  "bundled_files": 1173
+}

@@ -1,0 +1,13 @@
+interface:
+  display_name: Claude-Mem
+  short_description: Store and search project memories across work sessions
+  default_prompt: Use $claude-mem independently for this task.
+  icon_small: assets/icon.svg
+  icon_large: assets/icon.svg
+policy:
+  allow_implicit_invocation: false
+  products:
+  - chatgpt
+  - codex
+  - api
+  - atlas

@@ -1,0 +1,13 @@
+interface:
+  display_name: Ponytail
+  short_description: Simplify code and avoid unnecessary dependencies
+  default_prompt: Use $ponytail independently for this task.
+  icon_small: assets/icon.svg
+  icon_large: assets/icon.svg
+policy:
+  allow_implicit_invocation: false
+  products:
+  - chatgpt
+  - codex
+  - api
+  - atlas

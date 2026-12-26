@@ -1,0 +1,102 @@
+{
+  "version": "1.0.0",
+  "verified_at": "2026-10-09T04:24:57.958215+00:00",
+  "status": "core_and_selected_task_adapters_verified",
+  "source_sha256": {
+    "SKILL.md": "7097ebd54320672e88f7fd071da9f6bee74ac04ec0185e930a5e7ce8052bee8d",
+    ".gitignore": "862263fa1f46c20f0d1e4dac5ffcc75abd55c08211b2c3864c5f8764b9d87793",
+    "agents/openai.yaml": "74636b76f7d970266e2724f9c303516ff971710ada9a111c1c00b2ca4f41b603",
+    "scripts/leader.py": "ce88838a09e1b66df13add722ffa41da62f398a5871bd03672cfa8ad71a5f53c",
+    "scripts/self_check.py": "836eae4632fa64b783b17bedb3e327b65662c72e0dcc9cc6a6da02e138f450a8",
+    "references/contracts.md": "c4ebccad65f3dbaace8b3cede7d0def063e864529325407faa1189a3c615832b",
+    "references/adapters.md": "cba55fcadfdcd5d9c601faf27b206123ecb3ee8158a7ad9d690d905504fe6506",
+    "references/capabilities.json": "ee81dab06cd1f3d9bc2130474159b3bdce027e4b389e2a0f0b558678c48896bf",
+    "references/commands.md": "2e09788b67129450fddddd042ecc43c34773bea41a265b07b421760ee8c61c02",
+    "references/workflow.md": "07edc7fc20f387a0306e372172f2a0f3963b329fef4c7d879f584245377e4185"
+  },
+  "behavior_suite": {
+    "command": "PYTHONDONTWRITEBYTECODE=1 python3 scripts/self_check.py",
+    "passed": 30,
+    "failed": 0,
+    "actual_log": "test_attempt_budget_enforced (__main__.BehaviorTests.test_attempt_budget_enforced) ... ok\ntest_blocked_device_criterion_stays_visible (__main__.BehaviorTests.test_blocked_device_criterion_stays_visible) ... ok\ntest_changed_immutable_input_blocks_execution (__main__.BehaviorTests.test_changed_immutable_input_blocks_execution) ... ok\ntest_changed_output_invalidates_verified_and_dependents (__main__.BehaviorTests.test_changed_output_invalidates_verified_and_dependents) ... ok\ntest_core_continues_without_optional_runtime (__main__.BehaviorTests.test_core_continues_without_optional_runtime) ... ok\ntest_declared_output_needs_revision_evidence (__main__.BehaviorTests.test_declared_output_needs_revision_evidence) ... ok\ntest_existing_planning_preserved_and_init_no_overwrite (__main__.BehaviorTests.test_existing_planning_preserved_and_init_no_overwrite) ... ok\ntest_expected_negative_reproduction_can_be_verified (__main__.BehaviorTests.test_expected_negative_reproduction_can_be_verified) ... ok\ntest_explicit_exclusion_prevents_task_creation (__main__.BehaviorTests.test_explicit_exclusion_prevents_task_creation) ... ok\ntest_extension_contract_execution_and_path_restriction (__main__.BehaviorTests.test_extension_contract_execution_and_path_restriction) ... ok\ntest_failed_process_cannot_verify_as_passed (__main__.BehaviorTests.test_failed_process_cannot_verify_as_passed) ... ok\ntest_full_detail_never_enables_compression (__main__.BehaviorTests.test_full_detail_never_enables_compression) ... ok\ntest_host_reference_contract_and_freshness (__main__.BehaviorTests.test_host_reference_contract_and_freshness) ... ok\ntest_live_lock_prevents_resume_and_interruption_recovers (__main__.BehaviorTests.test_live_lock_prevents_resume_and_interruption_recovers) ... ok\ntest_lossless_standard_still_blocks_compression (__main__.BehaviorTests.test_lossless_standard_still_blocks_compression) ... ok\ntest_missing_criterion_or_evidence_rejected (__main__.BehaviorTests.test_missing_criterion_or_evidence_rejected) ... ok\ntest_no_shell_interpolation (__main__.BehaviorTests.test_no_shell_interpolation) ... ok\ntest_no_task_run_is_not_complete (__main__.BehaviorTests.test_no_task_run_is_not_complete) ... ok\ntest_orphan_attempt_directory_never_overwritten (__main__.BehaviorTests.test_orphan_attempt_directory_never_overwritten) ... ok\ntest_orphan_snapshot_never_overwritten (__main__.BehaviorTests.test_orphan_snapshot_never_overwritten) ... ok\ntest_readonly_doctor_and_installed_discovery (__main__.BehaviorTests.test_readonly_doctor_and_installed_discovery) ... ok\ntest_resume_never_signals_an_unowned_pid (__main__.BehaviorTests.test_resume_never_signals_an_unowned_pid) ... ok\ntest_reverse_and_explain_omit_minimal_style (__main__.BehaviorTests.test_reverse_and_explain_omit_minimal_style) ... ok\ntest_standard_external_compression_is_conditional (__main__.BehaviorTests.test_standard_external_compression_is_conditional) ... ok\ntest_success_process_is_not_task_verification (__main__.BehaviorTests.test_success_process_is_not_task_verification) ... ok\ntest_supersession_cannot_drop_requirements_or_create_cycle (__main__.BehaviorTests.test_supersession_cannot_drop_requirements_or_create_cycle) ... ok\ntest_supersession_preserves_criteria_and_history (__main__.BehaviorTests.test_supersession_preserves_criteria_and_history) ... ok\ntest_tampered_snapshot_rejected (__main__.BehaviorTests.test_tampered_snapshot_rejected) ... ok\ntest_timeout_is_recorded_and_process_killed (__main__.BehaviorTests.test_timeout_is_recorded_and_process_killed) ... ok\ntest_unknown_and_cyclic_dependencies_rejected (__main__.BehaviorTests.test_unknown_and_cyclic_dependencies_rejected) ... ok\n\n----------------------------------------------------------------------\nRan 30 tests in 9.754s\n\nOK\n"
+  },
+  "forward_uses": [
+    {
+      "task": "Shipping calculator repair, detailed Persian explanation",
+      "independent_agent": true,
+      "application_tests": 10,
+      "test_result": "OK, exit 0",
+      "baseline_main_tests": 5,
+      "baseline_main_failures": 3,
+      "expanded_tests_on_original_source_failed_checks": 18,
+      "selected": [
+        "gsd-core context/quick instructions",
+        "agent-skills debugging",
+        "ponytail"
+      ],
+      "required_detail": "full",
+      "headroom": "excluded",
+      "repair_acceptance": "verified",
+      "overall_run": "partial",
+      "blockers": [
+        "Official GSD quick roadmap prerequisite absent in this non-GSD fixture.",
+        "Historical repair attempt blocked by pre-fix orphan-log collision."
+      ],
+      "final_source_sha256": "d0395e427ece771515f09402538c91af00d98fb09857b2d12b3598ccd2848d43",
+      "regression_source_sha256": "d133b17165d050eb807b35781bad558ecd5540b5e0c9d465d83af4271f480a37",
+      "detailed_report_sha256": "27ac54cd729d24b1d011b06015172cfe368150336e08be27681b21f69dd322ea"
+    },
+    {
+      "task": "Static ELF analysis through reverse-orchestrator under leader",
+      "independent_agent": true,
+      "run_result": "complete",
+      "input_errors": [],
+      "evidence_errors": [],
+      "sample_sha256": "b860051e15938770f4164177f2fc2d4e1af26b226c9b0c3ea75a36d1be33a3cf",
+      "sample_executed": false,
+      "actual_tools": [
+        "file",
+        "readelf",
+        "objdump",
+        "independent Python header/interpreter/dynamic-table parser"
+      ],
+      "observed": {
+        "format": "ELF64 little-endian PIE",
+        "machine": "x86-64",
+        "interpreter": "/lib64/ld-linux-x86-64.so.2",
+        "direct_needed": [
+          "libc.so.6"
+        ]
+      },
+      "specialist_findings_validated": 3,
+      "specialist_evidence_checked": 15,
+      "strict_review": "passed",
+      "gsd_explicit_quick_context": "passed",
+      "detailed_report_sha256": "d4301ce6f02cba84416bd84a6a1e7847861836b0d426e69ddfc64253d983cb0c",
+      "upstream_limit": "Selected Reverse Skill guide references missing skills/tool-index.md; installed local tools were used."
+    }
+  ],
+  "fixed_during_forward_use": [
+    "Orphan evidence IDs and attempt directories cannot be overwritten; allocated IDs inspect disk as well as state.",
+    "Uncheckpointed artifacts remain visible and never automatically accepted."
+  ],
+  "integration_levels": {
+    "gsd-core": "Official workflow/context adapter executed; full software phase pipeline not claimed.",
+    "agent-skills": "Real selected debugging guide executed/read in shipping task.",
+    "ponytail": "Real bounded methodology used; full explanation retained.",
+    "reverse-orchestrator": "Actual case init/route/triage/tool execution/evidence/verify/review and parent acceptance passed.",
+    "graphify": "Adapter and conditional routing implemented; runtime absent in current cache; no fresh extraction claimed.",
+    "task-observer": "Retrospective selection/instruction adapter implemented; no automatic recording or self-modification.",
+    "claude-mem": "Optional adapter/worker-status contract implemented; automatic capture and model-driven ingestion not exercised.",
+    "headroom": "Precision/exclusion policies tested; live compression not exercised.",
+    "omniroute": "Optional explicit gateway adapter implemented; no live inference or key use in this version test.",
+    "other_references": "Local fixture entrypoint executed and cloud/host handoff contract checked; metadata is not installation."
+  },
+  "limits": [
+    "No current Android device execution tested.",
+    "No external model calls, paid usage, credential imports or worker activation in these tests.",
+    "CLI criterion checks prove structure/provenance; the leader still assesses semantic correctness.",
+    "The host may namespace process metadata; resume signals only demonstrably owned process groups and records unverified cleanup otherwise.",
+    "Historical passing tests do not prove a different app or source revision works."
+  ]
+}

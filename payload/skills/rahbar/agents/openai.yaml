@@ -1,0 +1,14 @@
+interface:
+  display_name: رهبر
+  short_description: رهبری پروژه، انتخاب متخصص و کنترل شواهد و کیفیت
+  default_prompt: از $rahbar برای هدایت این پروژه با متخصصان لازم و آزمون نتیجه استفاده
+    کن.
+  icon_small: assets/icon.svg
+  icon_large: assets/icon.svg
+policy:
+  products:
+  - chatgpt
+  - codex
+  - api
+  - atlas
+  allow_implicit_invocation: true

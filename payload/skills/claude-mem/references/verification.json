@@ -1,0 +1,23 @@
+{
+  "checked_at": "2026-10-08",
+  "checks": {
+    "adapter_validation": "passed",
+    "source_integrity": "passed",
+    "source_restoration": "passed",
+    "cli_version": "13.34.2",
+    "bun_version": "1.4.2",
+    "isolated_worker": {
+      "health": "ok",
+      "version": "13.34.2",
+      "initialized": true,
+      "mcp_ready": true,
+      "sqlite_created": true,
+      "model_interactions": null,
+      "stopped_after_test": true
+    }
+  },
+  "automatic_activation": false,
+  "not_tested": [
+    "Automatic memory ingestion and model-provider processing; disabled pending task"
+  ]
+}

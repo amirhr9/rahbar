@@ -1,0 +1,64 @@
+{
+  "checked_at": "2026-10-08",
+  "checks": {
+    "adapter_validation": "passed",
+    "source_integrity": "passed",
+    "source_restoration": "passed",
+    "code_extraction": {
+      "nodes": 3,
+      "edges": 3,
+      "function_call": "run -> double",
+      "model_tokens": 0
+    },
+    "extended_smoke": {
+      "code_and_document_nodes": 4,
+      "edges": 4,
+      "exact_evidence_preserved": true,
+      "absent_evidence_rejected_without_graph_change": true,
+      "document_parsers": [
+        "Markdown/Persian",
+        "PDF",
+        "DOCX",
+        "XLSX"
+      ],
+      "mcp_initialize_list_get_node": "passed",
+      "mcp_read_tools": 7
+    },
+    "independent_forward_test": {
+      "code_nodes": 5,
+      "code_edges": 6,
+      "mixed_nodes": 8,
+      "mixed_edges": 8,
+      "communities": 4,
+      "mcp_document_lookup_and_query": "passed",
+      "evidence_survived_clustering": true
+    },
+    "interactive_offline_html": {
+      "browser": "Chromium headless shell 140",
+      "offline": true,
+      "canvas_nodes": 8,
+      "selection_and_focus": "passed",
+      "javascript_errors": 0
+    },
+    "exports": {
+      "svg": "passed",
+      "graphml": "passed",
+      "callflow_html": "generated"
+    }
+  },
+  "automatic_activation": false,
+  "not_tested": [
+    "Cloud/model-provider extraction excluded",
+    "Audio/video and scanned-document OCR not provided",
+    "Global hooks/background watchers not enabled",
+    "Native ChatGPT connector registration not provided"
+  ],
+  "limitations": [
+    "AST module-level call absent in original fixture",
+    "Exact evidence validation does not prove semantic interpretation",
+    "MCP get_node omits confidence/evidence; inspect graph.json for provenance",
+    "Callflow HTML still uses upstream Mermaid dependency; offline embedding applies to graph.html only"
+  ],
+  "scope": "Local code and assistant-interpreted document graphs, clustering, visual exports and stdio MCP bridge",
+  "saving_note": "Full upstream bundle rejected by service safety scan; replaced by local code-only adapter and original licenses"
+}

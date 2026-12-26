@@ -1,0 +1,22 @@
+{
+  "version": "3.8.51",
+  "bound_host": "127.0.0.1",
+  "ready": true,
+  "provider_credentials_supplied": false,
+  "health_http_status": 200,
+  "health": {
+    "status": "ok",
+    "timestamp": "2026-10-08T05:11:22.397Z"
+  },
+  "health_after_35s": 200,
+  "models_error": "HTTP Error 401: Unauthorized",
+  "process_exit": null,
+  "checked_at": "2026-10-08",
+  "stopped_after_isolated_test": true,
+  "background_sync_disabled": true,
+  "real_model_inference_tested": true,
+  "host_chat_model_reconfigured": false,
+  "verified_provider": "openrouter",
+  "verified_route": "openrouter/openrouter/free",
+  "provider_credential_in_skill": false
+}

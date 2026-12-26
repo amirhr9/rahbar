@@ -1,0 +1,34 @@
+{
+  "checked_at": "2026-10-08",
+  "management_login_http_status": 200,
+  "create_key_http_status": 201,
+  "private_key_created": true,
+  "credential_values_in_skill": false,
+  "key_reused_after_restart": true,
+  "key_file_mode": "0600",
+  "jwt_signing_secret_configured": true,
+  "initial_authenticated_catalog_status": 503,
+  "global_catalog_disabled_in_helper": true,
+  "direct_node_provider_models_http_status": 200,
+  "real_response_verified": true,
+  "reviews": {
+    "global_catalog": "Rejected automatic unselected aihorde.net request with unknown data scope",
+    "selected_model_test": "Rejected automatic public IP metadata disclosure to api64.ipify.org"
+  },
+  "required_authorization": {
+    "public_ip_get_probe_hosts": [
+      "api64.ipify.org",
+      "api4.ipify.org"
+    ],
+    "model": "oc/big-pickle",
+    "prompt": "Reply with exactly: OK",
+    "paid_fallback": false
+  },
+  "public_ip_probe_authorized_by_user": true,
+  "selected_model_test_http_status": 403,
+  "selected_model_test_error": "FreeTierError: OpenCode's free tier can only be used from within OpenCode",
+  "next_selected_provider": "OpenRouter free models",
+  "next_step": "OpenRouter provider connected and fixed public probe returned OK",
+  "openrouter_connection_status": "active",
+  "openrouter_inference_http_status": 200
+}

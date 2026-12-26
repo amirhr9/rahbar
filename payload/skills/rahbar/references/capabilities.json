@@ -1,0 +1,10 @@
+{"schema":1,"version":"1.0.0","skills":{
+"gsd-core":{"role":"project planning and progress authority","entry":"scripts/gsd.py","kind":"workflow","optional":false},
+"agent-skills":{"role":"selected engineering method","entry":"scripts/tool.py","kind":"instructions","optional":true},
+"graphify":{"role":"code and dependency impact map","entry":"scripts/tool.py","kind":"runtime","optional":true},
+"ponytail":{"role":"minimal complete bounded implementation","entry":"scripts/tool.py","kind":"instructions","optional":true},
+"task-observer":{"role":"evidence-based retrospective","entry":"scripts/tool.py","kind":"instructions","optional":true},
+"claude-mem":{"role":"optional project recall","entry":"scripts/tool.py","kind":"worker","optional":true},
+"headroom":{"role":"external application input compression","entry":"scripts/tool.py","kind":"runtime","optional":true},
+"omniroute":{"role":"optional external model gateway","entry":"scripts/gateway.py","kind":"gateway","optional":true},
+"reverse-orchestrator":{"role":"specialist reverse-engineering authority","entry":"scripts/orchestrate.py","kind":"orchestrator","optional":true}}}
