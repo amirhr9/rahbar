@@ -15,6 +15,7 @@ Goal → inspect → route → task plan → actual execution → verify → acc
 | quick | GSD quick, Agent Skills, Ponytail | Graphify when mapping needed |
 | software | GSD project workflow, Agent Skills | Graphify for mapping; Ponytail only for bounded change |
 | reverse | GSD coordination, reverse-orchestrator | Graphify for supported source; coding repair separately scoped |
+| mobile | GSD project workflow, mobile-app-orchestrator («اپ‌ساز»), Agent Skills | Graphify for mapping; Ponytail for bounded edits; reverse-orchestrator for APK inspection |
 | explain | GSD light task tracking | Graphify only for a requested map |
 
 Task Observer activates at completed milestones. Memory needs concrete recall work. OmniRoute needs a concrete external inference task. Headroom additionally requires standard detail, non-lossless input and explicit compression need. Flags describe task needs, not blanket permission to allocate services, buy credits or disclose arbitrary data. Record provider/model/data/budget before live external requests.

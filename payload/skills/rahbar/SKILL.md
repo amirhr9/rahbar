@@ -1,6 +1,6 @@
 ---
 name: rahbar
-description: Lead software projects and specialist orchestrators through task-scoped selection of GSD Core, Agent Skills, Graphify, Ponytail, Task Observer, Claude-Mem, Headroom and OmniRoute. Use when the user invokes رهبر, اورکستریتور رهبر, rahbar, or asks to run مهندسی معکوس or another specialist under the leader. Preserve requested detail, resume checkpoints, execute selected adapters and accept evidence-supported results.
+description: Lead software projects and specialist orchestrators through task-scoped selection of GSD Core, Agent Skills, Graphify, Ponytail, Task Observer, Claude-Mem, Headroom, OmniRoute, Reverse Orchestrator and Mobile App Orchestrator (اپ‌ساز). Use when the user invokes رهبر, اورکستریتور رهبر, rahbar, asks to build/redesign/audit/release a mobile or Android app under the leader, or asks to run مهندسی معکوس or اپ‌ساز under the leader. Preserve requested detail, resume checkpoints, execute selected adapters and accept evidence-supported results.
 ---
 
 # رهبر — Rahbar
@@ -13,7 +13,7 @@ Read [workflow.md](references/workflow.md) for authority and execution; [command
 
 ## Execute
 
-1. Establish goal, project, observable acceptance, detail, immutable inputs and allowed changes. Inspect existing `.planning/` and specialist cases. Ask only for missing correctness-critical information. Choose quick/software/reverse/explain explicitly.
+1. Establish goal, project, observable acceptance, detail, immutable inputs and allowed changes. Inspect existing `.planning/` and specialist cases. Ask only for missing correctness-critical information. Choose quick/software/reverse/mobile/explain explicitly. For any request to build, redesign, audit, or release a mobile/Android app (Flutter, React Native/Expo, Kotlin/Compose, or hybrid), choose `mobile` so `mobile-app-orchestrator` («اپ‌ساز») is activated automatically.
 2. Initialize or resume `.planning/leader/RUN/`. This is a delegation/evidence ledger, not a competing roadmap. GSD owns project planning; each specialist owns its technical case. Preserve user changes.
 3. Route using task attributes; do not activate all eight skills. Full detail disables Headroom; explain/deep reverse omit Ponytail. Minimal implementation never authorizes incomplete explanations. Excluded skills stay excluded; missing optional tools do not stop unrelated work.
 4. Read selected installed SKILL.md and necessary references before using it. The user's leader invocation authorizes the selected task-scoped composition. Standalone skills remain independent. Follow current host/user instructions over upstream prompts; no global hooks or service activation.
@@ -28,9 +28,10 @@ Read [workflow.md](references/workflow.md) for authority and execution; [command
 - Keep OmniRoute and Headroom off unless concretely needed. Use only task-authorized external provider/model/data/budget; gateway health is not model access. Headroom applies to user-owned external requests, never this hosted conversation. Do not compress protected exact evidence or full-detail work.
 - Claude-Mem is optional recall, not automatic ChatGPT session capture. Essential decisions stay in project files even if its worker fails. Do not claim model-driven ingestion verified.
 - Delegate reverse work to `reverse-orchestrator` / «مهندسی معکوس». Link its case and evidence IDs; preserve its hashes/state. Android runs use Android Test's persistent PTY; Snack does not validate APK/ADB.
+- Delegate mobile/Android app work to `mobile-app-orchestrator` / «اپ‌ساز» (`--profile mobile`). Link its `.planning/mobile-app/<case>/` state and `report.json`; preserve visual, Persian/RTL, real-device, OWASP security, and release gates. Missing device or Xcode runtime remains `blocked`, never `passed`.
 - Inspect other references/plugins before run-local registration. Metadata is not execution readiness. Bound delegation depth and keep it acyclic. Children cannot change parent goal/detail/acceptance.
 - Use parallel agents only when authorized by the user or an applicable selected workflow. Separate write ownership. Otherwise execute roles sequentially and disclose same-agent review where material. Do not substitute paid providers for host collaboration.
 
-Examples: «رهبر، این پروژه را بساز؛ توضیحات کامل بده»، «این اپ را با مهندسی معکوس تحت نظر رهبر تحلیل کن»، «رهبر، همین باگ را اصلاح کن»، «رهبر، از محل توقف ادامه بده».
+Examples: «رهبر، این پروژه را بساز؛ توضیحات کامل بده»، «رهبر، این اپ اندروید را بساز»، «این اپ را با مهندسی معکوس تحت نظر رهبر تحلیل کن»، «رهبر، همین باگ را اصلاح کن»، «رهبر، از محل توقف ادامه بده».
 
 Read [verification.json](references/verification.json) for measured tests and limits. Fixture results never prove the user's current app works.

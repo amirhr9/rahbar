@@ -3,7 +3,6 @@
 import argparse
 import contextlib
 import datetime as dt
-import fcntl
 import hashlib
 import json
 import os
@@ -17,7 +16,7 @@ import tempfile
 import uuid
 
 ROOT = Path(__file__).resolve().parents[1]
-REGISTRY = json.loads((ROOT / 'references/capabilities.json').read_text())
+REGISTRY = json.loads((ROOT / 'references/capabilities.json').read_text(encoding='utf-8'))
 NAME_RE = re.compile(r'^[a-z0-9][a-z0-9-]{0,63}$')
 TERMINAL = {'verified', 'failed', 'blocked', 'interrupted', 'invalidated'}
 
@@ -76,7 +75,7 @@ def front_name(path):
 
 
 def inventory():
-    roots = [Path.home() / '.codex/skills/remote-skills', Path.home() / '.codex/skills']
+    roots = [Path.home() / '.gemini/config/skills', Path.home() / '.agents/skills', Path.home() / '.codex/skills/remote-skills', Path.home() / '.codex/skills']
     if os.environ.get('RAHBAR_SKILLS_ROOT'):
         roots = [Path(os.environ['RAHBAR_SKILLS_ROOT'])]
     found = {}
@@ -125,13 +124,13 @@ def doctor():
             item['installed'] = True
             item['adapter_ready'] = True
             if spec['kind'] == 'runtime':
-                exe = cache / key / 'venv/bin' / key
+                exe = cache / key / ('venv/Scripts' if os.name == 'nt' else 'venv/bin') / (key + ('.exe' if os.name == 'nt' else ''))
                 item['runtime_probe'] = {'path': str(exe), 'present': exe.is_file()}
             elif key == 'gsd-core':
                 item['runtime_probe'] = {'node_present': bool(shutil.which('node')),
                                          'cache_present': (Path.home()/'.cache/gsd-work').is_dir()}
             elif key == 'claude-mem':
-                item['runtime_probe'] = {'cli_present': (cache/key/'npm/node_modules/.bin/claude-mem').exists()}
+                item['runtime_probe'] = {'cli_present': (cache/key/('npm/node_modules/.bin/claude-mem.cmd' if os.name == 'nt' else 'npm/node_modules/.bin/claude-mem')).exists()}
             else:
                 item['runtime_probe'] = {'status': 'not_started_or_tested_by_this_readonly_check'}
             item['integration'] = 'see verification.json; task success requires fresh evidence'
@@ -147,7 +146,7 @@ def project_path(value):
     p = Path(value).expanduser().resolve()
     if not p.is_dir():
         fail('Project directory must exist.')
-    installed = Path.home() / '.codex/skills'
+    installed = Path.home() / '.gemini/config/skills'
     if p.is_relative_to(installed) or p == installed.parent:
         fail('Use a project directory outside installed skills.')
     return p
@@ -159,12 +158,34 @@ def locked(project):
     if not directory.resolve().is_relative_to(project):
         fail('Planning ledger must remain inside its project.')
     directory.mkdir(parents=True, exist_ok=True)
-    with (directory / '.lock').open('a') as f:
-        try:
-            fcntl.flock(f.fileno(), fcntl.LOCK_EX | fcntl.LOCK_NB)
-        except BlockingIOError:
-            fail('Another leader operation owns the project lock; retry after it completes.')
-        yield
+    lock_path = directory / '.lock'
+    if os.name == 'nt':
+        import msvcrt
+        with lock_path.open('a+b') as f:
+            if f.tell() == 0:
+                f.write(b'\n')
+                f.flush()
+            f.seek(0)
+            try:
+                msvcrt.locking(f.fileno(), msvcrt.LK_NBLCK, 1)
+            except OSError:
+                fail('Another leader operation owns the project lock; retry after it completes.')
+            try:
+                yield
+            finally:
+                f.seek(0)
+                try:
+                    msvcrt.locking(f.fileno(), msvcrt.LK_UNLCK, 1)
+                except OSError:
+                    pass
+    else:
+        import fcntl
+        with lock_path.open('a', encoding='utf-8') as f:
+            try:
+                fcntl.flock(f.fileno(), fcntl.LOCK_EX | fcntl.LOCK_NB)
+            except BlockingIOError:
+                fail('Another leader operation owns the project lock; retry after it completes.')
+            yield
 
 
 def load(run):
@@ -228,6 +249,11 @@ def decision(state, attrs):
     if profile == 'reverse':
         active.add('reverse-orchestrator')
         reasons['reverse-orchestrator'] = 'Requested specialist reverse workflow under leader.'
+    if profile == 'mobile':
+        active.add('mobile-app-orchestrator')
+        active.add('agent-skills')
+        reasons['mobile-app-orchestrator'] = 'Requested specialist mobile app workflow (اپ‌ساز) under leader.'
+        reasons['agent-skills'] = 'Select relevant engineering method alongside mobile-app-orchestrator.'
     if profile == 'quick' or (profile == 'software' and attrs['bounded']):
         active.add('ponytail')
         reasons['ponytail'] = 'Bounded complete implementation; preserve requested explanation depth.'
@@ -319,7 +345,7 @@ def capture(run, state, task, file, repro, execution=None):
 
 def start_identity(pid):
     try:
-        return Path('/proc', str(pid), 'stat').read_text().rsplit(')', 1)[1].split()[19]
+        return Path('/proc', str(pid), 'stat').read_text(encoding='utf-8').rsplit(')', 1)[1].split()[19]
     except (OSError, IndexError):
         return None
 
@@ -361,13 +387,13 @@ def run_command(run, state, task, argv):
             environment=dict(os.environ)
             environment['RAHBAR_OWNED_ATTEMPT']=attempt['ownership_marker']
             proc = subprocess.Popen(argv, cwd=state['project'], stdout=stdout, stderr=stderr,
-                                    start_new_session=True,env=environment)
+                                    start_new_session=(os.name == 'posix'),env=environment)
             attempt.update(pid=proc.pid, process_identity=start_identity(proc.pid))
             save(run, state, 'process-started', task=task['id'], attempt=attempt['id'])
             try:
                 rc = proc.wait(timeout=task['timeout'])
             except subprocess.TimeoutExpired:
-                os.killpg(proc.pid, signal.SIGKILL)
+                (os.killpg(proc.pid, signal.SIGKILL) if os.name == 'posix' else proc.kill())
                 proc.wait()
                 rc = 124
                 attempt['timeout'] = True
@@ -375,7 +401,7 @@ def run_command(run, state, task, argv):
         task['status'] = 'awaiting_verification' if rc == 0 else 'failed'
     except (OSError, KeyboardInterrupt) as exc:
         if proc and proc.poll() is None:
-            os.killpg(proc.pid, signal.SIGKILL)
+            (os.killpg(proc.pid, signal.SIGKILL) if os.name == 'posix' else proc.kill())
             proc.wait()
         attempt.update(exit_code=130 if isinstance(exc, KeyboardInterrupt) else 127,
                        finished_at=now(), status='interrupted' if isinstance(exc, KeyboardInterrupt) else 'failed',
@@ -450,6 +476,29 @@ def adapter_argv(state, task, op, args):
             if not task.get('case'):
                 fail('Attach the specialist case first.')
             return command + [op, '--case', task['case']]
+    elif key == 'mobile-app-orchestrator':
+        if op == 'doctor' and not args:
+            return command + ['doctor']
+        if op == 'detect' and not args:
+            return command + ['detect', '--project', project]
+        if op == 'catalog-search':
+            return command + ['catalog-search'] + args
+        if op == 'init':
+            if any(x in ('--project', '--case') or x.startswith(('--project=', '--case=')) for x in args):
+                fail('Leader supplies the project and case identity.')
+            return command + ['init', '--project', project] + args
+        if op in ('status', 'next', 'verify', 'report') and not args:
+            if not task.get('case'):
+                fail('Attach the specialist case first.')
+            return command + [op, '--case', task['case']]
+        if op == 'route':
+            if not task.get('case'):
+                fail('Attach the specialist case first.')
+            return command + ['route', '--case', task['case']] + args
+        if op == 'guide':
+            if not task.get('case'):
+                fail('Attach the specialist case first.')
+            return command + ['guide', '--case', task['case']] + args
     fail('Unsupported operation/arguments for ' + key + ': ' + op)
 
 
@@ -520,7 +569,7 @@ def parser():
     init.add_argument('--project', required=True)
     init.add_argument('--name', default='main')
     init.add_argument('--goal', required=True)
-    init.add_argument('--profile', choices=['quick', 'software', 'reverse', 'explain'], required=True)
+    init.add_argument('--profile', choices=['quick', 'software', 'reverse', 'mobile', 'explain'], required=True)
     init.add_argument('--detail', choices=['standard', 'full'], default='full')
     init.add_argument('--input', action='append', default=[])
     for verb in ['route', 'task', 'guide', 'adapter', 'run', 'evidence', 'attach-case',
@@ -671,6 +720,13 @@ def main():
             if task['skill'] == 'reverse-orchestrator':
                 if not (case/'state.json').is_file() or read_json(case/'state.json').get('schema_version') != 1:
                     fail('Reverse case identity missing: state.json schema_version=1')
+            if task['skill'] == 'mobile-app-orchestrator':
+                st_file = case/'state.json'
+                if not st_file.is_file():
+                    fail('Mobile case identity missing: state.json schema_version=1')
+                cst = read_json(st_file)
+                if cst.get('schema_version') != 1 or cst.get('orchestrator') != 'mobile-app-orchestrator':
+                    fail('Mobile case identity mismatch: expected mobile-app-orchestrator schema_version=1')
             task['case'] = str(case)
             save(run, state, 'case-attached', task=task['id'], case=str(case))
             return task
@@ -716,7 +772,8 @@ def main():
                             identity = attempt.get('process_identity')
                             if pid and owned_process(pid,attempt):
                                 try:
-                                    os.killpg(pid, signal.SIGKILL)
+                                    if os.name == 'posix':
+                                        os.killpg(pid, signal.SIGKILL)
                                 except ProcessLookupError:
                                     pass
                             elif pid:

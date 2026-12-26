@@ -7,4 +7,5 @@
 "claude-mem":{"role":"optional project recall","entry":"scripts/tool.py","kind":"worker","optional":true},
 "headroom":{"role":"external application input compression","entry":"scripts/tool.py","kind":"runtime","optional":true},
 "omniroute":{"role":"optional external model gateway","entry":"scripts/gateway.py","kind":"gateway","optional":true},
-"reverse-orchestrator":{"role":"specialist reverse-engineering authority","entry":"scripts/orchestrate.py","kind":"orchestrator","optional":true}}}
+"reverse-orchestrator":{"role":"specialist reverse-engineering authority","entry":"scripts/orchestrate.py","kind":"orchestrator","optional":true},
+"mobile-app-orchestrator":{"role":"specialist mobile app design, code, RTL, QA, security and release authority","entry":"scripts/mobile_orch.py","kind":"orchestrator","optional":true}}}

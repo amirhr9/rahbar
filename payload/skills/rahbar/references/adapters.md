@@ -13,6 +13,7 @@ Resolve current frontmatter names. `guide` reads installed SKILL.md; `adapter` l
 | headroom | help; prepare | real compression needs inspected SDK semantics, original retention and semantic verification |
 | omniroute | health; prepare | health is not inference; provider operations use its legitimate selected-provider workflow |
 | reverse-orchestrator | doctor; init; route; triage; guide; status; next; verify; report; review | attach a case; device operations stay in Android Test persistent PTY |
+| mobile-app-orchestrator | doctor; detect; init; route; guide; catalog-search; status; next; verify; report | attach a `.planning/mobile-app/<case>/` case; owns design/RTL/QA/security/release gates |
 
 `prepare` runs the selected specialist's doctor and may restore pinned caches. It is explicit and logged, unlike Rahbar doctor. All arguments are arrays; no shell interpolation. Never put credentials in argv/logs/evidence; use specialist private mechanisms and redacted observations.
 

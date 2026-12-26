@@ -26,6 +26,14 @@ class BehaviorTests(unittest.TestCase):
                  '--profile', 'quick', '--detail', 'full')
 
     def tearDown(self):
+        if os.name == 'nt':
+            for root, _, files in os.walk(self.project):
+                for name in files:
+                    p = Path(root) / name
+                    try:
+                        p.chmod(0o666)
+                    except OSError:
+                        pass
         self.temp.cleanup()
 
     def cli(self, *args, ok=True):
@@ -46,7 +54,7 @@ class BehaviorTests(unittest.TestCase):
 
     def source_evidence(self, key='work'):
         source = self.project/(key+'.txt')
-        source.write_text('A verified source observation.\n')
+        source.write_text('A verified source observation.\n', encoding='utf-8')
         ev = self.call('evidence', '--task', key, '--file', str(source), '--repro', 'Read fixture source')
         return source, ev['id']
 
@@ -122,7 +130,7 @@ class BehaviorTests(unittest.TestCase):
         self.task('second',more=('--depends','first'))
         _,eid2=self.source_evidence('second'); self.verify('second',eid2)
         self.assertEqual(self.call('status')['status'],'complete')
-        source.write_text('Updated after testing.\n')
+        source.write_text('Updated after testing.\n', encoding='utf-8')
         self.assertEqual(self.call('status')['status'],'invalidated')
         resumed=self.call('resume')
         self.assertEqual(resumed['invalidated'],['first','second'])
@@ -131,7 +139,7 @@ class BehaviorTests(unittest.TestCase):
         self.task(); _,eid=self.source_evidence()
         state=leader.read_json(self.run/'state.json')
         Path(state['evidence'][eid]['path']).chmod(0o644)
-        Path(state['evidence'][eid]['path']).write_text('tampered')
+        Path(state['evidence'][eid]['path']).write_text('tampered', encoding='utf-8')
         self.assertEqual(self.call('status')['status'],'invalidated')
 
     def test_changed_immutable_input_blocks_execution(self):
@@ -141,7 +149,7 @@ class BehaviorTests(unittest.TestCase):
         self.call('run','--task','work','--',sys.executable,'-c','print("bad")',ok=False)
 
     def test_declared_output_needs_revision_evidence(self):
-        output=self.project/'output.txt'; output.write_text('not captured')
+        output=self.project/'output.txt'; output.write_text('not captured', encoding='utf-8')
         self.task(more=('--output',str(output)))
         _,eid=self.source_evidence()
         results=self.project/'result.json'
@@ -156,8 +164,11 @@ class BehaviorTests(unittest.TestCase):
         self.assertEqual(attempt['exit_code'],124)
         self.assertTrue(attempt['timeout'])
         # PIDs/proc metadata may be namespaced or immediately reused by the host.
-        # The waited child's OS exit status is direct evidence of SIGKILL.
-        self.assertEqual(attempt['process_exit_code'],-signal.SIGKILL)
+        # The waited child's OS exit status is direct evidence of termination.
+        if os.name == 'posix':
+            self.assertEqual(attempt['process_exit_code'],-signal.SIGKILL)
+        else:
+            self.assertNotEqual(attempt['process_exit_code'],0)
 
     def test_attempt_budget_enforced(self):
         self.task(more=('--max-attempts','1'))
@@ -178,14 +189,22 @@ class BehaviorTests(unittest.TestCase):
                 time.sleep(.02)
             self.assertIn('pid',st['tasks']['work']['attempts'][-1])
             self.call('resume',ok=False)
-            proc.kill(); proc.communicate(timeout=5)
+            if os.name == 'nt':
+                subprocess.run(['taskkill', '/F', '/T', '/PID', str(proc.pid)], capture_output=True)
+            else:
+                proc.kill()
+            proc.communicate(timeout=5)
             result=self.call('resume')
             self.assertEqual(result['recovered'],['work'])
             self.assertEqual(result['status'],'failed')
             self.assertEqual(leader.read_json(self.run/'state.json')['tasks']['work']['status'],'interrupted')
         finally:
             if proc.poll() is None:
-                proc.kill(); proc.communicate(timeout=5)
+                if os.name == 'nt':
+                    subprocess.run(['taskkill', '/F', '/T', '/PID', str(proc.pid)], capture_output=True)
+                else:
+                    proc.kill()
+                proc.communicate(timeout=5)
 
     def test_core_continues_without_optional_runtime(self):
         self.task()
@@ -197,7 +216,7 @@ class BehaviorTests(unittest.TestCase):
 
     def test_extension_contract_execution_and_path_restriction(self):
         ext=self.project/'extension'; ext.mkdir()
-        (ext/'SKILL.md').write_text('---\nname: fixture-specialist\ndescription: Local data inspection.\n---\n')
+        (ext/'SKILL.md').write_text('---\nname: fixture-specialist\ndescription: Local data inspection.\n---\n', encoding='utf-8')
         (ext/'tool.py').write_text('import sys,json\nprint(json.dumps({"operation":sys.argv[1],"observed":42}))\n')
         manifest=self.project/'extension.json'
         value={'name':'fixture-specialist','skill_dir':str(ext),'entry':'../outside.py',
@@ -212,13 +231,13 @@ class BehaviorTests(unittest.TestCase):
         self.task('ext','fixture-specialist')
         result=self.call('adapter','--task','ext','--op','inspect')
         self.assertEqual(result['attempt']['exit_code'],0)
-        self.assertIn('42',Path(result['attempt']['stdout']).read_text())
+        self.assertIn('42',Path(result['attempt']['stdout']).read_text(encoding='utf-8'))
         self.call('adapter','--task','ext','--op','unknown',ok=False)
 
     def test_existing_planning_preserved_and_init_no_overwrite(self):
-        planning=self.project/'.planning/STATE.md'; planning.write_text('Existing GSD state')
+        planning=self.project/'.planning/STATE.md'; planning.write_text('Existing GSD state', encoding='utf-8')
         self.call('route','--bounded')
-        self.assertEqual(planning.read_text(),'Existing GSD state')
+        self.assertEqual(planning.read_text(encoding='utf-8'),'Existing GSD state')
         self.cli('init','--project',str(self.project),'--goal','Overwrite','--profile','quick',ok=False)
 
     def test_blocked_device_criterion_stays_visible(self):
@@ -226,7 +245,7 @@ class BehaviorTests(unittest.TestCase):
         self.call('blocked','--task','device','--reason','No Android device available')
         report=self.call('report')
         self.assertEqual(report['status'],'blocked')
-        self.assertIn('No Android device available',Path(report['report_markdown']).read_text())
+        self.assertIn('No Android device available',Path(report['report_markdown']).read_text(encoding='utf-8'))
 
     def test_readonly_doctor_and_installed_discovery(self):
         result=self.cli('doctor')
@@ -239,24 +258,24 @@ class BehaviorTests(unittest.TestCase):
         result=self.call('run','--task','work','--',sys.executable,'-c','import sys;print(sys.argv[1])',
                          '$(touch '+str(marker)+')')
         self.assertFalse(marker.exists())
-        self.assertIn('$(touch',Path(result['attempt']['stdout']).read_text())
+        self.assertIn('$(touch',Path(result['attempt']['stdout']).read_text(encoding='utf-8'))
 
     def test_orphan_snapshot_never_overwritten(self):
         self.task()
         orphan=self.run/'evidence/E-0001.txt'; orphan.parent.mkdir()
-        orphan.write_text('Original uncheckpointed observation.'); orphan.chmod(0o444)
+        orphan.write_text('Original uncheckpointed observation.', encoding='utf-8'); orphan.chmod(0o444)
         _,eid=self.source_evidence()
         self.assertEqual(eid,'E-0002')
-        self.assertEqual(orphan.read_text(),'Original uncheckpointed observation.')
+        self.assertEqual(orphan.read_text(encoding='utf-8'),'Original uncheckpointed observation.')
         self.assertEqual(self.call('resume')['uncheckpointed_evidence'],[str(orphan)])
 
     def test_orphan_attempt_directory_never_overwritten(self):
         self.task()
         orphan=self.run/'logs/work/1'; orphan.mkdir(parents=True)
-        (orphan/'stdout.txt').write_text('Original interrupted log.')
+        (orphan/'stdout.txt').write_text('Original interrupted log.', encoding='utf-8')
         result=self.call('run','--task','work','--',sys.executable,'-c','print("new attempt")')
         self.assertEqual(result['attempt']['id'],2)
-        self.assertEqual((orphan/'stdout.txt').read_text(),'Original interrupted log.')
+        self.assertEqual((orphan/'stdout.txt').read_text(encoding='utf-8'),'Original interrupted log.')
         self.assertEqual(self.call('status')['uncheckpointed_logs'],[str(orphan)])
 
     def test_expected_negative_reproduction_can_be_verified(self):
@@ -270,7 +289,7 @@ class BehaviorTests(unittest.TestCase):
         self.call('blocked','--task','old','--reason','A previous approach failed')
         self.task('new'); _,eid2=self.source_evidence('new'); self.verify('new',eid2)
         self.call('supersede','--task','old','--by','new','--reason','Same requirement met by corrected approach')
-        source.write_text('Old revision changed intentionally')
+        source.write_text('Old revision changed intentionally', encoding='utf-8')
         self.assertEqual(self.call('status')['status'],'complete')
         self.assertEqual(self.call('status')['state']['tasks']['old']['status'],'superseded')
 
@@ -283,7 +302,7 @@ class BehaviorTests(unittest.TestCase):
         self.call('supersede','--task','old','--by','cycle','--reason','Create loop',ok=False)
 
     def test_host_reference_contract_and_freshness(self):
-        guide=self.project/'host-guide.md'; guide.write_text('Use host tools for local inspection.')
+        guide=self.project/'host-guide.md'; guide.write_text('Use host tools for local inspection.', encoding='utf-8')
         manifest=self.project/'host.json'
         manifest.write_text(json.dumps({'name':'host-specialist','kind':'host','package':'skill://fixture/host',
                          'guide_file':str(guide),'role':'host inspection','capabilities':['inspect']}))
@@ -294,7 +313,7 @@ class BehaviorTests(unittest.TestCase):
         self.assertEqual(result.returncode,0); self.assertIn('Use host tools',result.stdout)
         self.task('host','host-specialist')
         self.call('adapter','--task','host','--op','inspect',ok=False)
-        guide.write_text('Changed without inspection')
+        guide.write_text('Changed without inspection', encoding='utf-8')
         self.call('adapter','--task','host','--op','inspect',ok=False)
 
     def test_resume_never_signals_an_unowned_pid(self):
@@ -307,6 +326,25 @@ class BehaviorTests(unittest.TestCase):
         leader.atomic(self.run/'state.json',state)
         self.assertEqual(self.call('resume')['recovered'],['work'])
         self.assertTrue(leader.read_json(self.run/'state.json')['tasks']['work']['attempts'][0]['cleanup_unverified'])
+
+
+    def test_mobile_profile_routes_mobile_orchestrator(self):
+        with tempfile.TemporaryDirectory(prefix='rahbar-mobile-') as tmp:
+            proj = Path(tmp)
+            run_dir = proj / '.planning/leader/main'
+            init = self.cli('init', '--project', str(proj), '--goal', 'Build Persian Android app',
+                            '--profile', 'mobile', '--detail', 'full')
+            self.assertEqual(init['route']['choices']['mobile-app-orchestrator']['mode'], 'active')
+            self.assertEqual(init['route']['choices']['gsd-core']['mode'], 'active')
+            self.assertEqual(init['route']['choices']['agent-skills']['mode'], 'active')
+            self.assertEqual(init['route']['choices']['reverse-orchestrator']['mode'], 'standby')
+            self.cli('task', '--run', str(run_dir), '--id', 'mob', '--skill', 'mobile-app-orchestrator',
+                     '--goal', 'Detect and route mobile app', '--criterion', 'case initialized')
+            # Reject invalid case metadata
+            bad_case = proj / 'bad-case'
+            bad_case.mkdir()
+            (bad_case / 'state.json').write_text(json.dumps({'schema_version': 1, 'orchestrator': 'wrong'}), encoding='utf-8')
+            self.cli('attach-case', '--run', str(run_dir), '--task', 'mob', '--case', str(bad_case), ok=False)
 
 
 if __name__ == '__main__':
